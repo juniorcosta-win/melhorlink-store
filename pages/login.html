@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faça login na CicloPet">
+    <title>Entrar - CicloPet</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/cadastro.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
+            padding: 40px 20px;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 420px;
+            width: 100%;
+            padding: 40px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-top: -8px;
+            margin-bottom: 20px;
+        }
+        
+        .forgot-password a {
+            color: #666;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        
+        .forgot-password a:hover {
+            color: #4CAF50;
+            text-decoration: underline;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-login:hover:not(:disabled) {
+            background: linear-gradient(135deg, #45a049 0%, #388E3C 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-login:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .register-link {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 24px;
+        }
+        
+        .register-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo Area -->
+            <div class="logo-area">
+                <a href="../index.html" class="logo-link">
+                    <span class="logo-icon">🐾</span>
+                    <span class="logo-text">CicloPet</span>
+                </a>
+                <h1>Bem-vindo de volta!</h1>
+                <p>Faça login para acessar sua conta</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="cadastro-form">
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com" autocomplete="email">
+                </div>
+
+                <!-- Senha -->
+                <div class="form-group">
+                    <label for="senha">
+                        <i class="fas fa-lock"></i> Senha
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="senha" name="senha" required placeholder="Sua senha" autocomplete="current-password">
+                        <button type="button" class="toggle-password" data-target="senha" aria-label="Mostrar senha">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Esqueceu a senha -->
+                <div class="forgot-password">
+                    <a href="recuperar-senha.html">Esqueceu sua senha?</a>
+                </div>
+
+                <!-- Mensagem de erro -->
+                <div class="error-message" id="error-message" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="error-text"></span>
+                </div>
+
+                <!-- Mensagem de sucesso -->
+                <div class="success-message" id="success-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="success-text"></span>
+                </div>
+
+                <!-- Botão de Login -->
+                <button type="submit" class="btn-login" id="btn-login">
+                    <span class="btn-text">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </span>
+                    <span class="btn-loading" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> Entrando...
+                    </span>
+                </button>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <!-- Link para Cadastro -->
+                <p class="register-link">
+                    Não tem uma conta? <a href="cadastro.html">Cadastre-se grátis</a>
+                </p>
+
+                <!-- Voltar para Home -->
+                <p class="back-home">
+                    <a href="../index.html">
+                        <i class="fas fa-arrow-left"></i> Voltar para a loja
+                    </a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script>
+        // Supabase Client
+        const LOGIN_SUPABASE_URL = 'https://ltafhywhwuociqzpmkef.supabase.co';
+        const LOGIN_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0YWZoeXdod3VvY2lxenBta2VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2NjQ2MjcsImV4cCI6MjA4MTI0MDYyN30.LnYKeqTuLj8gsjNPQB8CdUNL_KL3-nZlR2au5L2FcPY';
+
+        let _loginClient = null;
+
+        function getLoginSupabase() {
+            if (_loginClient) return _loginClient;
+            
+            if (typeof supabase !== 'undefined' && supabase.createClient) {
+                _loginClient = supabase.createClient(LOGIN_SUPABASE_URL, LOGIN_SUPABASE_KEY);
+                return _loginClient;
+            }
+            
+            return null;
+        }
+
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Show/hide messages
+        function showError(message) {
+            const errorEl = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const successEl = document.getElementById('success-message');
+            
+            if (successEl) successEl.style.display = 'none';
+            
+            if (errorEl && errorText) {
+                errorText.textContent = message;
+                errorEl.style.display = 'flex';
+            }
+        }
+
+        function showSuccess(message) {
+            const successEl = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            const errorEl = document.getElementById('error-message');
+            
+            if (errorEl) errorEl.style.display = 'none';
+            
+            if (successEl && successText) {
+                successText.textContent = message;
+                successEl.style.display = 'flex';
+            }
+        }
+
+        function setButtonLoading(loading) {
+            const btn = document.getElementById('btn-login');
+            const btnText = btn?.querySelector('.btn-text');
+            const btnLoading = btn?.querySelector('.btn-loading');
+            
+            if (!btn || !btnText || !btnLoading) return;
+            
+            if (loading) {
+                btn.disabled = true;
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'flex';
+            } else {
+                btn.disabled = false;
+                btnText.style.display = 'flex';
+                btnLoading.style.display = 'none';
+            }
+        }
+
+        // Form submission
+        document.getElementById('form-login')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email')?.value.trim() || '';
+            const senha = document.getElementById('senha')?.value || '';
+            
+            if (!email || !senha) {
+                showError('Por favor, preencha todos os campos.');
+                return;
+            }
+            
+            setButtonLoading(true);
+            
+            try {
+                const client = getLoginSupabase();
+                
+                if (!client) {
+                    throw new Error('Erro de conexão.');
+                }
+                
+                const { data, error } = await client.auth.signInWithPassword({
+                    email: email,
+                    password: senha
+                });
+                
+                if (error) {
+                    throw error;
+                }
+                
+                showSuccess('Login realizado com sucesso! Redirecionando...');
+                
+                // Store user data
+                if (data.user) {
+                    localStorage.setItem('ciclopet_user', JSON.stringify({
+                        id: data.user.id,
+                        email: data.user.email,
+                        nome: data.user.user_metadata?.nome || data.user.email.split('@')[0]
+                    }));
+                }
+                
+                // Redirect
+                setTimeout(() => {
+                    window.location.href = '../index.html';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Erro no login:', error);
+                
+                let mensagem = 'Erro ao fazer login. Tente novamente.';
+                
+                if (error.message) {
+                    if (error.message.includes('Invalid login')) {
+                        mensagem = 'Email ou senha incorretos.';
+                    } else if (error.message.includes('Email not confirmed')) {
+                        mensagem = 'Email não confirmado. Verifique sua caixa de entrada.';
+                    }
+                }
+                
+                showError(mensagem);
+                setButtonLoading(false);
+            }
+        });
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', async function() {
+            const client = getLoginSupabase();
+            if (client) {
+                const { data: { session } } = await client.auth.getSession();
+                if (session) {
+                    window.location.href = '../index.html';
+                }
+            }
+            
+            document.getElementById('email')?.focus();
+        });
+    </script>
+</body>
+</html>

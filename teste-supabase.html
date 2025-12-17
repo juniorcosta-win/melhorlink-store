@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Supabase - CicloPet</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #4CAF50; }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #388E3C; }
+        button.danger { background: #f44336; }
+        #output {
+            background: #263238;
+            color: #4CAF50;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .status { padding: 10px; border-radius: 4px; margin: 10px 0; }
+        .status.success { background: #E8F5E9; color: #2E7D32; }
+        .status.error { background: #FFEBEE; color: #C62828; }
+        .status.warning { background: #FFF3E0; color: #E65100; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #4CAF50; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>🐾 Teste de Conexão Supabase - CicloPet</h1>
+    
+    <div class="card">
+        <h3>Configuração</h3>
+        <p><strong>URL:</strong> https://ltafhywhwuociqzpmkef.supabase.co</p>
+        <p><strong>Tabela:</strong> produtos</p>
+    </div>
+    
+    <div class="card">
+        <h3>Ações</h3>
+        <button onclick="testarConexao()">🔗 Testar Conexão</button>
+        <button onclick="listarProdutos()">📦 Listar Produtos</button>
+        <button onclick="verEstrutura()">🔍 Ver Estrutura da Tabela</button>
+        <button onclick="inserirProdutoTeste()">➕ Inserir Produto Teste</button>
+        <button onclick="inserirProdutoCompleto()">➕ Inserir Produto Completo</button>
+        <button onclick="verificarRLS()">🔒 Verificar RLS</button>
+        <button class="danger" onclick="limparLog()">🗑️ Limpar Log</button>
+    </div>
+    
+    <div class="card">
+        <h3>Resultado</h3>
+        <div id="status"></div>
+        <div id="output">Clique em um botão para testar...</div>
+    </div>
+    
+    <div class="card" id="produtosCard" style="display: none;">
+        <h3>📦 Produtos na Tabela</h3>
+        <div id="produtosTabela"></div>
+    </div>
+
+    <script>
+    // Supabase Configuration
+    const SUPABASE_URL = 'https://ltafhywhwuociqzpmkef.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0YWZoeXdod3VvY2lxenBta2VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2NjQ2MjcsImV4cCI6MjA4MTI0MDYyN30.LnYKeqTuLj8gsjNPQB8CdUNL_KL3-nZlR2au5L2FcPY';
+    
+    let client = null;
+    
+    function log(msg, type = 'info') {
+        const output = document.getElementById('output');
+        const time = new Date().toLocaleTimeString();
+        const prefix = type === 'error' ? '❌' : type === 'success' ? '✅' : type === 'warning' ? '⚠️' : '📌';
+        output.textContent += `[${time}] ${prefix} ${msg}\n`;
+        output.scrollTop = output.scrollHeight;
+    }
+    
+    function setStatus(msg, type) {
+        document.getElementById('status').innerHTML = `<div class="status ${type}">${msg}</div>`;
+    }
+    
+    function limparLog() {
+        document.getElementById('output').textContent = '';
+        document.getElementById('status').innerHTML = '';
+        document.getElementById('produtosCard').style.display = 'none';
+    }
+    
+    function getClient() {
+        if (!client) {
+            client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+        return client;
+    }
+    
+    async function testarConexao() {
+        log('Testando conexão com Supabase...');
+        
+        try {
+            const sb = getClient();
+            log('Cliente Supabase criado', 'success');
+            
+            // Test with a simple query
+            const { data, error, status } = await sb.from('produtos').select('count').limit(1);
+            
+            log(`Status HTTP: ${status}`);
+            
+            if (error) {
+                log(`Erro: ${error.message}`, 'error');
+                log(`Código: ${error.code}`, 'error');
+                if (error.hint) log(`Dica: ${error.hint}`, 'warning');
+                setStatus('Falha na conexão - verifique as configurações', 'error');
+                return false;
+            }
+            
+            log('Conexão estabelecida com sucesso!', 'success');
+            setStatus('Conexão OK! ✅', 'success');
+            return true;
+            
+        } catch (err) {
+            log(`Exceção: ${err.message}`, 'error');
+            setStatus('Erro de conexão', 'error');
+            return false;
+        }
+    }
+    
+    async function listarProdutos() {
+        log('Buscando produtos...');
+        
+        try {
+            const sb = getClient();
+            const { data, error, status } = await sb
+                .from('produtos')
+                .select('*')
+                .order('created_at', { ascending: false });
+            
+            log(`Status HTTP: ${status}`);
+            
+            if (error) {
+                log(`Erro: ${error.message}`, 'error');
+                log(`Código: ${error.code}`, 'error');
+                
+                if (error.code === '42501') {
+                    log('PROBLEMA DE PERMISSÃO (RLS)', 'warning');
+                    log('Execute no Supabase SQL Editor:', 'warning');
+                    log('ALTER TABLE produtos ENABLE ROW LEVEL SECURITY;', 'info');
+                    log("CREATE POLICY \"Public read\" ON produtos FOR SELECT USING (true);", 'info');
+                }
+                
+                setStatus('Erro ao buscar produtos', 'error');
+                return;
+            }
+            
+            log(`Produtos encontrados: ${data?.length || 0}`, 'success');
+            
+            if (data && data.length > 0) {
+                setStatus(`${data.length} produto(s) encontrado(s)`, 'success');
+                
+                // Show table
+                let html = '<table><tr><th>ID</th><th>Nome</th><th>Preço</th><th>Categoria</th><th>Ativo</th></tr>';
+                data.forEach(p => {
+                    html += `<tr>
+                        <td>${p.id}</td>
+                        <td>${p.nome}</td>
+                        <td>R$ ${parseFloat(p.preco || 0).toFixed(2)}</td>
+                        <td>${p.categoria || '-'}</td>
+                        <td>${p.ativo ? '✅' : '❌'}</td>
+                    </tr>`;
+                });
+                html += '</table>';
+                
+                document.getElementById('produtosTabela').innerHTML = html;
+                document.getElementById('produtosCard').style.display = 'block';
+                
+                data.forEach((p, i) => {
+                    log(`  ${i+1}. [${p.id}] ${p.nome} - R$ ${p.preco}`);
+                });
+            } else {
+                setStatus('Nenhum produto encontrado na tabela', 'warning');
+                log('A tabela está vazia ou não retornou dados', 'warning');
+                document.getElementById('produtosCard').style.display = 'none';
+            }
+            
+        } catch (err) {
+            log(`Exceção: ${err.message}`, 'error');
+            setStatus('Erro ao buscar produtos', 'error');
+        }
+    }
+    
+    async function inserirProdutoTeste() {
+        log('Inserindo produto de teste...');
+        
+        const timestamp = Date.now();
+        const nomeP = 'Produto Teste ' + timestamp;
+        
+        // Produto com campos obrigatórios descobertos: nome e slug
+        const produtoTeste = {
+            nome: nomeP,
+            slug: 'produto-teste-' + timestamp,
+            preco: 99.90
+        };
+        
+        log('Dados do produto:');
+        log(JSON.stringify(produtoTeste, null, 2));
+        
+        try {
+            const sb = getClient();
+            const { data, error, status } = await sb
+                .from('produtos')
+                .insert(produtoTeste)
+                .select();
+            
+            log(`Status HTTP: ${status}`);
+            
+            if (error) {
+                log(`Erro: ${error.message}`, 'error');
+                log(`Código: ${error.code}`, 'error');
+                if (error.details) log(`Detalhes: ${error.details}`, 'error');
+                
+                // Se ainda der erro de NOT NULL, mostrar qual coluna falta
+                if (error.code === '23502') {
+                    const match = error.message.match(/column "(\w+)"/);
+                    if (match) {
+                        log(``, 'warning');
+                        log(`Coluna obrigatória faltando: ${match[1]}`, 'warning');
+                        log(`Adicione essa coluna ao produto de teste.`, 'info');
+                    }
+                }
+                
+                setStatus('Erro ao inserir produto', 'error');
+                return;
+            }
+            
+            log('✅ Produto inserido com sucesso!', 'success');
+            log(`ID gerado: ${data[0]?.id}`);
+            log('', 'success');
+            log('═══════════════════════════════════════', 'success');
+            log('COLUNAS DA TABELA PRODUTOS:', 'success');
+            log('═══════════════════════════════════════', 'success');
+            Object.keys(data[0]).forEach(col => {
+                const val = data[0][col];
+                const tipo = val === null ? 'NULL' : typeof val;
+                log(`  • ${col} (${tipo}): ${JSON.stringify(val)}`);
+            });
+            
+            setStatus('Produto de teste inserido! ✅', 'success');
+            
+            // Refresh list
+            setTimeout(listarProdutos, 500);
+            
+        } catch (err) {
+            log(`Exceção: ${err.message}`, 'error');
+            setStatus('Erro ao inserir produto', 'error');
+        }
+    }
+    
+    async function verificarRLS() {
+        log('Verificando configuração de RLS...');
+        log('');
+        log('Para que os produtos apareçam no frontend, você precisa:', 'warning');
+        log('');
+        log('1. Abrir o Supabase Dashboard', 'info');
+        log('2. Ir em: Authentication > Policies', 'info');
+        log('3. Selecionar a tabela "produtos"', 'info');
+        log('4. Criar uma política de SELECT pública', 'info');
+        log('');
+        log('Ou execute este SQL no SQL Editor:', 'info');
+        log('');
+        log('-- Habilitar RLS na tabela', 'info');
+        log('ALTER TABLE produtos ENABLE ROW LEVEL SECURITY;', 'info');
+        log('');
+        log('-- Permitir leitura pública', 'info');
+        log('CREATE POLICY "Permitir leitura publica"', 'info');
+        log('  ON produtos FOR SELECT', 'info');
+        log('  USING (true);', 'info');
+        log('');
+        log('-- Permitir inserção (para o admin)', 'info');
+        log('CREATE POLICY "Permitir insercao"', 'info');
+        log('  ON produtos FOR INSERT', 'info');
+        log('  WITH CHECK (true);', 'info');
+        log('');
+        log('-- Permitir atualização', 'info');
+        log('CREATE POLICY "Permitir atualizacao"', 'info');
+        log('  ON produtos FOR UPDATE', 'info');
+        log('  USING (true);', 'info');
+        log('');
+        log('-- Permitir exclusão', 'info');
+        log('CREATE POLICY "Permitir exclusao"', 'info');
+        log('  ON produtos FOR DELETE', 'info');
+        log('  USING (true);', 'info');
+        
+        setStatus('Verifique as instruções no log', 'warning');
+    }
+    
+    // Auto-test on load
+    window.onload = function() {
+        log('Página de teste carregada');
+        log('Supabase JS: ' + (typeof supabase !== 'undefined' ? '✅ Carregado' : '❌ Não encontrado'));
+    };
+    
+    async function verEstrutura() {
+        log('Buscando estrutura da tabela produtos...');
+        log('');
+        
+        try {
+            const sb = getClient();
+            
+            // Try to get one row to see the columns
+            const { data, error } = await sb
+                .from('produtos')
+                .select('*')
+                .limit(1);
+            
+            if (error) {
+                log(`Erro ao buscar: ${error.message}`, 'error');
+                setStatus('Erro ao acessar tabela', 'error');
+                return;
+            }
+            
+            if (data && data.length > 0) {
+                const colunas = Object.keys(data[0]);
+                log('✅ COLUNAS ENCONTRADAS NA TABELA:', 'success');
+                log('');
+                colunas.forEach(col => {
+                    const valor = data[0][col];
+                    const tipo = valor === null ? 'null' : typeof valor;
+                    log(`  • ${col} (${tipo}): ${JSON.stringify(valor)}`);
+                });
+                
+                log('');
+                log('📋 Lista de colunas: ' + colunas.join(', '));
+                
+                setStatus(`${colunas.length} colunas encontradas`, 'success');
+                window.colunasTabela = colunas;
+                
+            } else {
+                log('Tabela está vazia.', 'warning');
+                log('', 'info');
+                log('Tentando inserir registro vazio para ver colunas obrigatórias...', 'info');
+                
+                // Try inserting empty to see required columns
+                const { data: insertData, error: insertError } = await sb
+                    .from('produtos')
+                    .insert({})
+                    .select();
+                
+                if (insertError) {
+                    log('', 'info');
+                    log('Resposta do Supabase:', 'warning');
+                    log(`Código: ${insertError.code}`, 'info');
+                    log(`Mensagem: ${insertError.message}`, 'info');
+                    if (insertError.details) log(`Detalhes: ${insertError.details}`, 'info');
+                    if (insertError.hint) log(`Dica: ${insertError.hint}`, 'info');
+                    
+                    // Check if it's a "not null" violation - means table has columns
+                    if (insertError.message.includes('null') || insertError.message.includes('violates')) {
+                        log('', 'success');
+                        log('A tabela tem colunas obrigatórias (NOT NULL)', 'success');
+                        log('Verifique no Supabase Dashboard quais são.', 'info');
+                    }
+                } else if (insertData) {
+                    log('', 'success');
+                    log('Registro inserido! Colunas da tabela:', 'success');
+                    const colunas = Object.keys(insertData[0]);
+                    colunas.forEach(col => log(`  • ${col}`));
+                    
+                    // Delete test record
+                    if (insertData[0].id) {
+                        await sb.from('produtos').delete().eq('id', insertData[0].id);
+                        log('', 'info');
+                        log('Registro de teste removido.', 'info');
+                    }
+                }
+                
+                log('', 'info');
+                log('========================================', 'info');
+                log('ACESSE O SUPABASE DASHBOARD PARA VER AS COLUNAS:', 'warning');
+                log('1. Vá em Table Editor', 'info');
+                log('2. Clique na tabela "produtos"', 'info');
+                log('3. Veja as colunas listadas', 'info');
+                log('', 'info');
+                log('OU execute este SQL no SQL Editor:', 'info');
+                log('SELECT column_name, data_type, is_nullable', 'info');
+                log('FROM information_schema.columns', 'info');
+                log("WHERE table_name = 'produtos';", 'info');
+                
+                setStatus('Verifique o Supabase Dashboard', 'warning');
+            }
+            
+        } catch (err) {
+            log(`Exceção: ${err.message}`, 'error');
+            setStatus('Erro ao verificar estrutura', 'error');
+        }
+    }
+    
+    async function inserirProdutoCompleto() {
+        log('Inserindo produto completo para teste no frontend...');
+        
+        const timestamp = Date.now();
+        
+        // Produto com TODOS os campos necessários para aparecer na loja
+        const produtoCompleto = {
+            nome: 'Ração Premium Cachorro 15kg',
+            slug: 'racao-premium-cachorro-15kg-' + timestamp,
+            descricao: 'Ração premium de alta qualidade para cães adultos de todas as raças. Ingredientes selecionados.',
+            categoria_id: 'cachorros',
+            subcategoria_id: 'racoes',
+            marca: 'Golden Premium',
+            sku: 'GP-RAC-' + timestamp,
+            preco: 149.90,
+            preco_antigo: 189.90,
+            estoque: 50,
+            estoque_minimo: 5,
+            peso: 15000,
+            altura: 60,
+            largura: 40,
+            comprimento: 15,
+            imagem_principal: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=400&fit=crop',
+            imagens: ['https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=400&fit=crop'],
+            tags: ['ração', 'cachorro', 'premium', 'adulto'],
+            variacoes: [],
+            destaque: true,
+            ativo: true,
+            avaliacoes: 4.5,
+            num_avaliacoes: 127
+        };
+        
+        log('Dados do produto:');
+        log(JSON.stringify(produtoCompleto, null, 2));
+        
+        try {
+            const sb = getClient();
+            const { data, error, status } = await sb
+                .from('produtos')
+                .insert(produtoCompleto)
+                .select();
+            
+            log(`Status HTTP: ${status}`);
+            
+            if (error) {
+                log(`Erro: ${error.message}`, 'error');
+                log(`Código: ${error.code}`, 'error');
+                if (error.details) log(`Detalhes: ${error.details}`, 'error');
+                setStatus('Erro ao inserir produto', 'error');
+                return;
+            }
+            
+            log('✅ Produto completo inserido com sucesso!', 'success');
+            log(`ID gerado: ${data[0]?.id}`);
+            log('');
+            log('🎉 Agora recarregue a página index.html da loja!', 'success');
+            log('O produto deve aparecer em "Produtos em Destaque"', 'success');
+            
+            setStatus('Produto inserido! Recarregue a loja para ver. ✅', 'success');
+            
+            // Refresh list
+            setTimeout(listarProdutos, 500);
+            
+        } catch (err) {
+            log(`Exceção: ${err.message}`, 'error');
+            setStatus('Erro ao inserir produto', 'error');
+        }
+    }
+    </script>
+</body>
+</html>

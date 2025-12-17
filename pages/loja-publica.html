@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual</title>
+    <meta name="description" content="">
+    <meta name="theme-color" content="#4CAF50">
+    
+    <!-- Favicon dinâmico -->
+    <link rel="icon" type="image/png" id="favicon" href="">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/loja-publica.css">
+    
+    <!-- Variáveis CSS dinâmicas -->
+    <style id="dynamic-styles">
+        :root {
+            --cor-primaria: #4CAF50;
+            --cor-secundaria: #667eea;
+            --cor-destaque: #ff6b6b;
+            --cor-fundo: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading inicial -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-store fa-pulse"></i>
+            <p>Carregando loja...</p>
+        </div>
+    </div>
+
+    <!-- Container principal da loja -->
+    <div id="loja-container" class="loja-container" style="display: none;">
+        
+        <!-- Header -->
+        <header id="loja-header" class="loja-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <img src="" alt="Logo" id="loja-logo" class="loja-logo">
+                    <h1 id="loja-nome" class="loja-nome"></h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="#produtos" class="nav-link">Produtos</a>
+                    <a href="#categorias" class="nav-link">Categorias</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-search" id="btn-search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn-cart" id="btn-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Banner Principal -->
+        <section id="loja-banner" class="loja-banner">
+            <img src="" alt="Banner" id="banner-img">
+            <div class="banner-overlay">
+                <h2 id="banner-titulo"></h2>
+                <p id="banner-descricao"></p>
+            </div>
+        </section>
+
+        <!-- Categorias -->
+        <section id="loja-categorias" class="loja-categorias">
+            <div class="section-header">
+                <h2><i class="fas fa-tags"></i> Categorias</h2>
+            </div>
+            <div class="categorias-grid" id="categorias-grid">
+                <!-- Categorias serão inseridas via JS -->
+            </div>
+        </section>
+
+        <!-- Produtos em Destaque -->
+        <section id="loja-produtos" class="loja-produtos">
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> Produtos em Destaque</h2>
+                <div class="produtos-filter">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <!-- Filtros dinâmicos serão inseridos via JS -->
+                </div>
+            </div>
+            <div class="produtos-grid" id="produtos-grid">
+                <!-- Produtos serão inseridos via JS -->
+            </div>
+        </section>
+
+        <!-- Seção de Contato -->
+        <section id="loja-contato" class="loja-contato">
+            <div class="section-header">
+                <h2><i class="fas fa-phone-alt"></i> Entre em Contato</h2>
+            </div>
+            <div class="contato-content" id="contato-content">
+                <!-- Informações de contato serão inseridas via JS -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="loja-footer" class="loja-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3 id="footer-nome"></h3>
+                    <p id="footer-texto"></p>
+                </div>
+                <div class="footer-redes" id="footer-redes">
+                    <!-- Redes sociais serão inseridas via JS -->
+                </div>
+                <div class="footer-copy">
+                    <p>&copy; <span id="ano-atual"></span> <span id="copy-nome"></span>. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Página de Loja Não Encontrada -->
+    <div id="loja-nao-encontrada" class="loja-nao-encontrada" style="display: none;">
+        <div class="nao-encontrada-content">
+            <i class="fas fa-store-slash"></i>
+            <h1>Loja não encontrada</h1>
+            <p>A loja que você está procurando não existe ou não está disponível.</p>
+            <a href="/" class="btn-voltar">
+                <i class="fas fa-home"></i> Voltar ao início
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div id="modal-carrinho" class="modal-overlay" style="display: none;">
+        <div class="modal-content modal-carrinho">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+                <button class="modal-close" id="fechar-carrinho">&times;</button>
+            </div>
+            <div class="modal-body" id="carrinho-items">
+                <!-- Items do carrinho serão inseridos via JS -->
+            </div>
+            <div class="modal-footer">
+                <div class="carrinho-total">
+                    <span>Total:</span>
+                    <strong id="carrinho-total-valor">R$ 0,00</strong>
+                </div>
+                <button class="btn-finalizar" id="btn-finalizar">
+                    <i class="fas fa-whatsapp"></i> Finalizar pelo WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Busca -->
+    <div id="modal-busca" class="modal-overlay" style="display: none;">
+        <div class="modal-content modal-busca">
+            <div class="modal-header">
+                <input type="text" id="input-busca" placeholder="Buscar produtos..." autofocus>
+                <button class="modal-close" id="fechar-busca">&times;</button>
+            </div>
+            <div class="modal-body" id="resultados-busca">
+                <!-- Resultados da busca serão inseridos via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Produto -->
+    <div id="modal-produto" class="modal-overlay" style="display: none;">
+        <div class="modal-content modal-produto">
+            <button class="modal-close" id="fechar-produto">&times;</button>
+            <div class="produto-modal-body" id="produto-modal-body">
+                <!-- Detalhes do produto serão inseridos via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/loja-publica.js"></script>
+</body>
+</html>

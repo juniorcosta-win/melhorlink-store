@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CicloPet Admin - Dashboard</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Supabase JS (optional - for cloud storage) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🐾</span>
+                <span class="logo-text">CicloPet</span>
+            </div>
+            <span class="admin-badge">Admin</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#produtos" class="nav-link" data-section="produtos">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#categorias" class="nav-link" data-section="categorias">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Categorias</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#pedidos" class="nav-link" data-section="pedidos">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <span>Pedidos</span>
+                        <span class="nav-badge" id="pendingOrdersBadge">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#clientes" class="nav-link" data-section="clientes">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>Clientes</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-loja.html" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Personalizar Loja</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#configuracoes" class="nav-link" data-section="configuracoes">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        <span>Sistema</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" class="nav-link" id="btn-ver-loja-publica" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Ver Loja Pública</span>
+            </a>
+            <a href="#" class="nav-link" onclick="exportData()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Exportar Dados</span>
+            </a>
+            <a href="#" class="nav-link" onclick="document.getElementById('importFile').click()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Importar Dados</span>
+            </a>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+            <a href="../index.html" class="back-to-store">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Voltar à Loja</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            
+            <div class="top-bar-actions">
+                <div class="global-search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="globalSearch" placeholder="Buscar...">
+                </div>
+                
+                <div class="notifications" id="notificationsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </div>
+                
+                <div class="admin-user" id="adminProfile">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name">Admin</span>
+                    <div class="admin-dropdown" id="adminDropdown">
+                        <a href="#configuracoes" onclick="navigateTo('configuracoes')">Configurações</a>
+                        <a href="../index.html">Sair</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== DASHBOARD SECTION ==================== -->
+        <section class="content-section active" id="section-dashboard">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon products">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dashTotalProducts">0</span>
+                        <span class="stat-label">Total de Produtos</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orders">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dashTotalOrders">0</span>
+                        <span class="stat-label">Total de Pedidos</span>
+                        <span class="stat-growth positive" id="dashOrdersGrowth">+0%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon customers">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dashTotalCustomers">0</span>
+                        <span class="stat-label">Total de Clientes</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dashTotalRevenue">R$ 0,00</span>
+                        <span class="stat-label">Receita Total</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card warning">
+                    <div class="stat-icon low-stock">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dashLowStock">0</span>
+                        <span class="stat-label">Estoque Baixo</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card info">
+                    <div class="stat-icon pending">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dashPendingOrders">0</span>
+                        <span class="stat-label">Pedidos Pendentes</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Receita dos Últimos 7 Dias</h3>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Vendas por Categoria</h3>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Top 5 Produtos Mais Vendidos</h3>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card small">
+                    <div class="chart-header">
+                        <h3>Status dos Pedidos</h3>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="orderStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Orders & Low Stock -->
+            <div class="dashboard-tables">
+                <div class="dash-table-card">
+                    <div class="table-header">
+                        <h3>Pedidos Recentes</h3>
+                        <a href="#pedidos" onclick="navigateTo('pedidos')" class="view-all">Ver todos →</a>
+                    </div>
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersTable">
+                            <!-- Recent orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="dash-table-card">
+                    <div class="table-header">
+                        <h3>Alertas de Estoque Baixo</h3>
+                        <a href="#produtos" onclick="navigateTo('produtos')" class="view-all">Ver todos →</a>
+                    </div>
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Estoque</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockTable">
+                            <!-- Low stock products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>Ações Rápidas</h3>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="navigateTo('produtos'); setTimeout(() => openAddProductModal(), 100)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Novo Produto</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('pedidos')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <span>Ver Pedidos</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('clientes'); setTimeout(() => openAddCustomerModal(), 100)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        <span>Novo Cliente</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('configuracoes')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                        </svg>
+                        <span>Configurações</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRODUCTS SECTION ==================== -->
+        <section class="content-section" id="section-produtos">
+            <div class="section-header">
+                <h2>Gerenciamento de Produtos</h2>
+                <button class="btn-primary" onclick="openAddProductModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Novo Produto
+                </button>
+            </div>
+            
+            <div class="filters-bar">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="productSearch" placeholder="Buscar por nome, ID ou descrição...">
+                </div>
+                <select id="productCategoryFilter" class="filter-select">
+                    <option value="">Todas as Categorias</option>
+                    <option value="cachorros">Cachorros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="passaros">Pássaros</option>
+                    <option value="peixes">Peixes</option>
+                    <option value="outros">Outros</option>
+                </select>
+                <select id="productSort" class="filter-select">
+                    <option value="">Ordenar por</option>
+                    <option value="name-asc">Nome A-Z</option>
+                    <option value="name-desc">Nome Z-A</option>
+                    <option value="price-asc">Menor Preço</option>
+                    <option value="price-desc">Maior Preço</option>
+                    <option value="stock-asc">Menor Estoque</option>
+                    <option value="stock-desc">Maior Estoque</option>
+                    <option value="rating-desc">Melhor Avaliação</option>
+                </select>
+                <button class="btn-clear" onclick="clearProductFilters()">Limpar</button>
+            </div>
+            
+            <!-- Bulk Actions Toolbar for Products (Fixed at bottom) -->
+            <div class="bulk-actions-toolbar" id="productsBulkToolbar">
+                <div class="bulk-info">
+                    <span id="productsSelectedCount">0</span> produtos selecionados
+                </div>
+                <div class="bulk-buttons">
+                    <button class="btn-bulk activate" onclick="bulkActivateProducts(true)" title="Ativar selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Ativar Selecionados
+                    </button>
+                    <button class="btn-bulk deactivate" onclick="bulkActivateProducts(false)" title="Desativar selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        </svg>
+                        Desativar Selecionados
+                    </button>
+                    <button class="btn-bulk featured" onclick="bulkSetFeatured(true)" title="Marcar como destaque">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        Marcar como Destaque
+                    </button>
+                    <button class="btn-bulk unfeatured" onclick="bulkSetFeatured(false)" title="Remover destaque">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                        Remover Destaque
+                    </button>
+                    <button class="btn-bulk delete" onclick="bulkDeleteProducts()" title="Excluir selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Excluir Selecionados
+                    </button>
+                </div>
+                <button class="btn-bulk-close" onclick="clearProductSelection()" title="Cancelar seleção">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">
+                                <input type="checkbox" id="selectAllProducts" onchange="toggleAllProducts(this)">
+                            </th>
+                            <th>ID</th>
+                            <th>Imagem</th>
+                            <th>Nome</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Avaliação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="productsEmptyState" style="display:none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <h3>Nenhum produto encontrado</h3>
+                    <p>Adicione um novo produto ou ajuste os filtros.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CATEGORIES SECTION ==================== -->
+        <section class="content-section" id="section-categorias">
+            <div class="section-header">
+                <h2>Gerenciamento de Categorias</h2>
+                <button class="btn-primary" onclick="openAddCategoryModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Nova Categoria
+                </button>
+            </div>
+            
+            <div class="filters-bar">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="categorySearch" placeholder="Buscar por nome ou ID...">
+                </div>
+                <select id="categoryTypeFilter" class="filter-select">
+                    <option value="">Todos os Tipos</option>
+                    <option value="principal">Categorias Principais</option>
+                    <option value="sub">Subcategorias</option>
+                </select>
+                <button class="btn-clear" onclick="clearCategoryFilters()">Limpar</button>
+            </div>
+            
+            <!-- Bulk Actions Toolbar for Categories -->
+            <div class="bulk-actions-toolbar" id="categoriesBulkToolbar" style="display: none;">
+                <div class="bulk-info">
+                    <span id="categoriesSelectedCount">0</span> item(s) selecionado(s)
+                </div>
+                <div class="bulk-buttons">
+                    <button class="btn-bulk activate" onclick="bulkActivateCategories(true)" title="Ativar selecionadas">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Ativar
+                    </button>
+                    <button class="btn-bulk deactivate" onclick="bulkActivateCategories(false)" title="Desativar selecionadas">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        </svg>
+                        Desativar
+                    </button>
+                    <button class="btn-bulk delete" onclick="bulkDeleteCategories()" title="Excluir selecionadas">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Excluir
+                    </button>
+                </div>
+                <button class="btn-bulk-close" onclick="clearCategorySelection()" title="Limpar seleção">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table" id="categoriesTable">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">
+                                <input type="checkbox" id="selectAllCategories" onchange="toggleAllCategories(this)">
+                            </th>
+                            <th>ID</th>
+                            <th>Ícone</th>
+                            <th>Nome</th>
+                            <th>Slug</th>
+                            <th>Categoria Pai</th>
+                            <th>Produtos</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoriesTableBody">
+                        <!-- Categories will be loaded here -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="categoriesEmptyState" style="display:none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <h3>Nenhuma categoria encontrada</h3>
+                    <p>Adicione uma nova categoria para organizar seus produtos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ORDERS SECTION ==================== -->
+        <section class="content-section" id="section-pedidos">
+            <div class="section-header">
+                <h2>Gerenciamento de Pedidos</h2>
+                <div class="header-actions">
+                    <div class="header-stats">
+                        <span class="header-stat"><strong id="totalOrdersCount">0</strong> pedidos</span>
+                        <span class="header-stat pending"><strong id="pendingOrdersCount">0</strong> pendentes</span>
+                    </div>
+                    <div class="export-dropdown">
+                        <button class="btn-secondary" onclick="toggleExportDropdown('orders')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Exportar
+                        </button>
+                        <div class="export-menu" id="ordersExportMenu">
+                            <button onclick="exportOrdersCSV()">📄 CSV (Excel)</button>
+                            <button onclick="exportOrdersJSON()">📋 JSON</button>
+                            <button onclick="exportOrdersNFe()">🧾 NFe (XML)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filters-bar">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="orderSearch" placeholder="Buscar por ID ou cliente...">
+                </div>
+                <select id="orderStatusFilter" class="filter-select">
+                    <option value="">Todos os Status</option>
+                    <option value="pendente">Pendente</option>
+                    <option value="pago">Pago</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="entregue">Entregue</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                <input type="date" id="orderDateFilter" class="filter-input">
+                <button class="btn-clear" onclick="clearOrderFilters()">Limpar</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table" id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">
+                                <input type="checkbox" id="selectAllOrders" onchange="toggleAllOrders(this.checked)">
+                            </th>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Data</th>
+                            <th>Itens</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be loaded here -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="ordersEmptyState" style="display:none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <h3>Nenhum pedido encontrado</h3>
+                    <p>Os pedidos aparecerão aqui quando forem realizados.</p>
+                </div>
+            </div>
+            
+            <!-- Bulk Actions Toolbar for Orders -->
+            <div class="bulk-actions-toolbar" id="ordersBulkToolbar" style="display: none;">
+                <div class="bulk-info">
+                    <span id="ordersSelectedCount">0</span> pedido(s) selecionado(s)
+                </div>
+                <div class="bulk-buttons">
+                    <button class="btn-bulk status-pending" onclick="bulkUpdateOrderStatus('pendente')" title="Marcar como Pendente">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        Pendente
+                    </button>
+                    <button class="btn-bulk status-paid" onclick="bulkUpdateOrderStatus('pago')" title="Marcar como Pago">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                        Pago
+                    </button>
+                    <button class="btn-bulk status-shipped" onclick="bulkUpdateOrderStatus('enviado')" title="Marcar como Enviado">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                        Enviado
+                    </button>
+                    <button class="btn-bulk status-delivered" onclick="bulkUpdateOrderStatus('entregue')" title="Marcar como Entregue">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Entregue
+                    </button>
+                    <button class="btn-bulk status-cancelled" onclick="bulkUpdateOrderStatus('cancelado')" title="Marcar como Cancelado">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        Cancelado
+                    </button>
+                    <button class="btn-bulk delete" onclick="bulkDeleteOrders()" title="Excluir selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Excluir
+                    </button>
+                </div>
+                <button class="btn-bulk-close" onclick="clearOrderSelection()" title="Limpar seleção">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== CUSTOMERS SECTION ==================== -->
+        <section class="content-section" id="section-clientes">
+            <div class="section-header">
+                <h2>Gerenciamento de Clientes</h2>
+                <div class="header-actions">
+                    <div class="export-dropdown">
+                        <button class="btn-secondary" onclick="toggleExportDropdown('customers')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Exportar
+                        </button>
+                        <div class="export-menu" id="customersExportMenu">
+                            <button onclick="exportCustomersCSV()">📄 CSV (Excel)</button>
+                            <button onclick="exportCustomersJSON()">📋 JSON</button>
+                            <button onclick="exportCustomersNFe()">🧾 NFe (XML)</button>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="openAddCustomerModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Novo Cliente
+                    </button>
+                </div>
+            </div>
+            
+            <div class="filters-bar">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="customerSearch" placeholder="Buscar por nome, email ou telefone...">
+                </div>
+                <select id="customerSort" class="filter-select">
+                    <option value="">Ordenar por</option>
+                    <option value="name-asc">Nome A-Z</option>
+                    <option value="name-desc">Nome Z-A</option>
+                    <option value="orders-desc">Mais Pedidos</option>
+                    <option value="spent-desc">Maior Gasto</option>
+                    <option value="date-desc">Mais Recente</option>
+                </select>
+                <button class="btn-clear" onclick="clearCustomerFilters()">Limpar</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table" id="customersTable">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">
+                                <input type="checkbox" id="selectAllCustomers" onchange="toggleAllCustomers(this.checked)">
+                            </th>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Pedidos</th>
+                            <th>Total Gasto</th>
+                            <th>Cadastro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <!-- Customers will be loaded here -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="customersEmptyState" style="display:none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                    <h3>Nenhum cliente encontrado</h3>
+                    <p>Adicione um novo cliente ou ajuste os filtros.</p>
+                </div>
+            </div>
+            
+            <!-- Bulk Actions Toolbar for Customers -->
+            <div class="bulk-actions-toolbar" id="customersBulkToolbar" style="display: none;">
+                <div class="bulk-info">
+                    <span id="customersSelectedCount">0</span> cliente(s) selecionado(s)
+                </div>
+                <div class="bulk-buttons">
+                    <button class="btn-bulk export" onclick="bulkExportCustomers()" title="Exportar selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Exportar
+                    </button>
+                    <button class="btn-bulk email" onclick="bulkEmailCustomers()" title="Enviar email para selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        Email
+                    </button>
+                    <button class="btn-bulk delete" onclick="bulkDeleteCustomers()" title="Excluir selecionados">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        Excluir
+                    </button>
+                </div>
+                <button class="btn-bulk-close" onclick="clearCustomerSelection()" title="Limpar seleção">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SETTINGS SECTION ==================== -->
+        <section class="content-section" id="section-configuracoes">
+            <div class="section-header">
+                <h2>Configurações do Sistema</h2>
+            </div>
+            
+            <div class="settings-grid">
+                <!-- Store Settings -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <h3>Configurações da Loja</h3>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="form-group">
+                            <label>Nome da Loja</label>
+                            <input type="text" id="configStoreName" value="CicloPet">
+                        </div>
+                        <div class="form-group">
+                            <label>URL do Logo</label>
+                            <input type="url" id="configLogoUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Cor Principal</label>
+                            <div class="color-input">
+                                <input type="color" id="configPrimaryColor" value="#4CAF50">
+                                <span id="configColorHex">#4CAF50</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email de Contato</label>
+                            <input type="email" id="configEmail" placeholder="contato@ciclopet.com.br">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone de Contato</label>
+                            <input type="tel" id="configPhone" placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shipping Settings -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                        <h3>Configurações de Frete</h3>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="form-group">
+                            <label>Taxa de Frete Padrão (R$)</label>
+                            <input type="number" id="configShippingFee" value="15.00" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Frete Grátis a partir de (R$)</label>
+                            <input type="number" id="configFreeShipping" value="150.00" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="configFreeShippingEnabled" checked>
+                                <span class="toggle-switch"></span>
+                                Habilitar Frete Grátis
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Settings -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <h3>Configurações do Admin</h3>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="form-group">
+                            <label>Senha do Admin</label>
+                            <input type="password" id="configAdminPassword" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmar Nova Senha</label>
+                            <input type="password" id="configAdminPasswordConfirm" placeholder="••••••••">
+                        </div>
+                        <button class="btn-secondary" onclick="changeAdminPassword()">Alterar Senha</button>
+                    </div>
+                </div>
+                
+                <!-- Other Settings -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        <h3>Outras Configurações</h3>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="form-group">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="configMaintenanceMode">
+                                <span class="toggle-switch"></span>
+                                Modo de Manutenção
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="configAutoDiscount" checked>
+                                <span class="toggle-switch"></span>
+                                Desconto Automático
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Percentual de Desconto (%)</label>
+                            <input type="number" id="configDiscountPercent" value="10" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-actions">
+                <button class="btn-primary" onclick="saveSettings()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    Salvar Configurações
+                </button>
+                <button class="btn-secondary" onclick="resetSettings()">Restaurar Padrões</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal modal-large modal-tabs">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Novo Produto</h2>
+                <button class="modal-close" onclick="closeProductModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="modal-tabs-nav">
+                <button class="tab-btn active" data-tab="basic" onclick="switchProductTab('basic')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    Básico
+                </button>
+                <button class="tab-btn" data-tab="images" onclick="switchProductTab('images')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    Imagens
+                </button>
+                <button class="tab-btn" data-tab="variations" onclick="switchProductTab('variations')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    Variações
+                </button>
+                <button class="tab-btn" data-tab="shipping" onclick="switchProductTab('shipping')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    Envio
+                </button>
+            </div>
+            
+            <form id="productForm" class="modal-body product-form-enhanced">
+                <input type="hidden" id="productId">
+                
+                <!-- TAB: Basic Info -->
+                <div class="tab-content active" id="tab-basic">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Informações Básicas</h3>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="productName">Nome do Produto *</label>
+                                <input type="text" id="productName" required placeholder="Ex: Ração Premium para Cães">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productCategory">Categoria *</label>
+                                <select id="productCategory" required>
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productSubcategory">Subcategoria</label>
+                                <select id="productSubcategory">
+                                    <option value="">Selecione (opcional)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productBrand">Marca</label>
+                                <input type="text" id="productBrand" placeholder="Ex: PetFood Premium">
+                            </div>
+                            <div class="form-group">
+                                <label for="productSku">SKU</label>
+                                <input type="text" id="productSku" placeholder="Ex: RAC-001">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="productDescription">Descrição *</label>
+                                <textarea id="productDescription" required rows="3" placeholder="Descreva o produto..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="productTags">Tags (separadas por vírgula)</label>
+                                <input type="text" id="productTags" placeholder="Ex: premium, adulto, raças grandes">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">Preço e Estoque</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Preço (R$) *</label>
+                                <input type="text" id="productPrice" required placeholder="0,00" inputmode="decimal">
+                            </div>
+                            <div class="form-group">
+                                <label for="productDiscount">Desconto (%)</label>
+                                <input type="text" id="productDiscount" placeholder="0" inputmode="decimal" title="Desconto em porcentagem sobre o preço">
+                                <small style="color: #666; font-size: 0.85em; margin-top: 4px; display: block;">Ex: 10% de desconto sobre R$ 100 = R$ 90</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="productOldPrice">Preço Anterior (R$)</label>
+                                <input type="text" id="productOldPrice" placeholder="0,00" inputmode="decimal">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productStock">Estoque *</label>
+                                <input type="number" id="productStock" required min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productRating">Avaliação (0-5)</label>
+                                <input type="number" id="productRating" min="0" max="5" step="0.1" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="productReviews">Nº de Avaliações</label>
+                                <input type="number" id="productReviews" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">Status e Destaque</h3>
+                        <div class="form-row checkboxes-row">
+                            <div class="form-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="productActive" checked>
+                                    <span class="toggle-switch"></span>
+                                    Produto Ativo
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="productFeatured">
+                                    <span class="toggle-switch"></span>
+                                    Produto em Destaque
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Images -->
+                <div class="tab-content" id="tab-images">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Imagem Principal *</h3>
+                        
+                        <!-- Drag and Drop Upload Area -->
+                        <div class="upload-area" id="mainImageUpload">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <p>Arraste uma imagem ou clique para selecionar</p>
+                                <span class="upload-hint">JPG, PNG ou WebP • Máximo 5MB</span>
+                            </div>
+                            <!-- Main image file input with required ID -->
+                            <input type="file" id="imagemPrincipalInput" accept="image/jpeg,image/jpg,image/png,image/webp" style="display:none">
+                            <input type="file" id="mainImageFile" accept="image/jpeg,image/png,image/webp" style="display:none">
+                            <div class="upload-progress" id="mainUploadProgress" style="display:none">
+                                <div class="progress-bar"><div class="progress-fill" id="mainProgressFill"></div></div>
+                                <span class="progress-text" id="uploadProgressText">Enviando...</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Temporary preview (shown before upload completes) -->
+                        <div class="temp-preview" id="tempPreview" style="display:none">
+                            <img src="" alt="Preview temporário" id="tempPreviewImg">
+                            <div class="temp-preview-overlay">
+                                <span class="spinner"></span>
+                                <span>Processando...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row" style="margin-top: 15px;">
+                            <div class="form-group full-width">
+                                <label for="productImage">Ou insira a URL da imagem</label>
+                                <input type="url" id="productImage" placeholder="https://...">
+                            </div>
+                        </div>
+                        
+                        <div class="main-image-preview" id="mainImagePreview" style="display:none">
+                            <img src="" alt="Preview" id="previewImg">
+                            <button type="button" class="btn-remove-image" onclick="removeMainImage()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title">Galeria de Imagens</h3>
+                        
+                        <div class="gallery-upload-area" id="galleryUpload">
+                            <div class="gallery-upload-btn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Adicionar Imagens (arraste ou clique)</span>
+                            </div>
+                            <!-- Gallery file input with required ID -->
+                            <input type="file" id="galeriaInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple style="display:none">
+                            <input type="file" id="galleryImageFiles" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+                        </div>
+                        
+                        <!-- Gallery upload progress -->
+                        <div class="gallery-upload-progress" id="galleryUploadProgress" style="display:none">
+                            <div class="progress-bar"><div class="progress-fill" id="galleryProgressFill"></div></div>
+                            <span class="progress-text" id="galleryProgressText">Enviando 0/0...</span>
+                        </div>
+                        
+                        <div class="form-row" style="margin-top: 15px;">
+                            <div class="form-group full-width">
+                                <label for="productGallery">Ou insira URLs (uma por linha)</label>
+                                <textarea id="productGallery" rows="3" placeholder="https://imagem1.jpg&#10;https://imagem2.jpg"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-preview" id="galleryPreview"></div>
+                    </div>
+                </div>
+
+                <!-- TAB: Variations -->
+                <div class="tab-content" id="tab-variations">
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <div class="title-with-toggle">
+                                <span>Variações do Produto</span>
+                                <label class="toggle-label small">
+                                    <input type="checkbox" id="enableVariations" onchange="toggleVariationsSection()">
+                                    <span class="toggle-switch"></span>
+                                    Habilitar
+                                </label>
+                            </div>
+                        </h3>
+                        
+                        <div class="variations-disabled-msg" id="variationsDisabledMsg">
+                            <p>Ative as variações para adicionar opções como tamanho, cor, peso, etc.</p>
+                        </div>
+                        
+                        <div class="variations-container" id="variationsContainer" style="display:none">
+                            <div class="variations-header">
+                                <button type="button" class="btn-add-variation" onclick="addVariationRow()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Adicionar Variação
+                                </button>
+                            </div>
+                            
+                            <table class="variations-table" id="variationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Nome</th>
+                                        <th>Ajuste Preço</th>
+                                        <th>Estoque</th>
+                                        <th>SKU</th>
+                                        <th>Peso (g)</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="variationsTableBody"></tbody>
+                            </table>
+                            
+                            <p class="variations-hint">
+                                <strong>Dica:</strong> Use variações para vender produtos em diferentes tamanhos (1kg, 3kg, 15kg), 
+                                cores, sabores, etc. Cada variação pode ter seu próprio preço, estoque e peso.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: Shipping -->
+                <div class="tab-content" id="tab-shipping">
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            Dimensões para Frete
+                            <span class="required-badge">Obrigatório</span>
+                        </h3>
+                        
+                        <div class="shipping-info-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <div>
+                                <strong>Necessário para cálculo de frete</strong>
+                                <p>Estas dimensões serão usadas para calcular automaticamente o frete com Correios, Jadlog, Melhor Envio, etc.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productWeight">Peso (gramas) *</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="productWeight" required min="1" placeholder="500">
+                                    <span class="unit">g</span>
+                                </div>
+                                <span class="field-hint">Peso do produto embalado</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="productHeight">Altura (cm) *</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="productHeight" required min="2" placeholder="10">
+                                    <span class="unit">cm</span>
+                                </div>
+                                <span class="field-hint">Mínimo: 2cm</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productWidth">Largura (cm) *</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="productWidth" required min="11" placeholder="20">
+                                    <span class="unit">cm</span>
+                                </div>
+                                <span class="field-hint">Mínimo: 11cm</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="productLength">Comprimento (cm) *</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="productLength" required min="16" placeholder="30">
+                                    <span class="unit">cm</span>
+                                </div>
+                                <span class="field-hint">Mínimo: 16cm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dimension-preview">
+                            <div class="dimension-box">
+                                <div class="box-label">L</div>
+                                <div class="box-label h">A</div>
+                                <div class="box-label w">C</div>
+                            </div>
+                            <div class="dimension-summary">
+                                <span id="dimensionSummary">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title">Pré-visualização para APIs</h3>
+                        <div class="api-preview">
+                            <div class="api-preview-item">
+                                <strong>Correios</strong>
+                                <code id="apiPreviewCorreios">{ peso: 0, altura: 0, largura: 0, comprimento: 0 }</code>
+                            </div>
+                            <div class="api-preview-item">
+                                <strong>Melhor Envio</strong>
+                                <code id="apiPreviewMelhorEnvio">{ weight: 0, height: 0, width: 0, length: 0 }</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <div class="footer-left">
+                    <span class="saving-indicator" id="savingIndicator" style="display:none">
+                        <span class="spinner"></span> Salvando...
+                    </span>
+                </div>
+                <div class="footer-right">
+                    <button type="button" class="btn-cancel" onclick="closeProductModal()">Cancelar</button>
+                    <button type="submit" form="productForm" class="btn-save" id="saveProductBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        Salvar Produto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2 id="orderModalTitle">Detalhes do Pedido</h2>
+                <button class="modal-close" onclick="closeOrderModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body order-details">
+                <div class="order-info-grid">
+                    <div class="order-info-card">
+                        <h4>Informações do Cliente</h4>
+                        <div id="orderCustomerInfo">
+                            <!-- Customer info will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="order-info-card">
+                        <h4>Endereço de Entrega</h4>
+                        <div id="orderAddressInfo">
+                            <!-- Address info will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="order-info-card">
+                        <h4>Status do Pedido</h4>
+                        <select id="orderStatusSelect" class="status-select">
+                            <option value="pendente">Pendente</option>
+                            <option value="pago">Pago</option>
+                            <option value="enviado">Enviado</option>
+                            <option value="entregue">Entregue</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                        <button class="btn-update-status" onclick="updateOrderStatus()">Atualizar Status</button>
+                    </div>
+                </div>
+                
+                <div class="order-items-section">
+                    <h4>Itens do Pedido</h4>
+                    <table class="order-items-table">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Quantidade</th>
+                                <th>Preço Unit.</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderItemsTable">
+                            <!-- Order items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="orderSubtotal">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Frete:</span>
+                        <span id="orderShipping">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="orderTotal">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div class="order-timeline">
+                    <h4>Histórico do Pedido</h4>
+                    <div class="timeline" id="orderTimeline">
+                        <!-- Timeline will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeOrderModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="customerModalTitle">Novo Cliente</h2>
+                <button class="modal-close" onclick="closeCustomerModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="customerForm" class="modal-body">
+                <input type="hidden" id="customerId">
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="customerName">Nome Completo *</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerEmail">Email *</label>
+                        <input type="email" id="customerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Telefone *</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="customerCpf">CPF</label>
+                        <input type="text" id="customerCpf" placeholder="000.000.000-00">
+                    </div>
+                </div>
+                <h4 class="form-section-title">Endereço</h4>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2">
+                        <label for="customerStreet">Rua</label>
+                        <input type="text" id="customerStreet">
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label for="customerNumber">Número</label>
+                        <input type="text" id="customerNumber">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerCity">Cidade</label>
+                        <input type="text" id="customerCity">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerState">Estado</label>
+                        <select id="customerState">
+                            <option value="">Selecione</option>
+                            <option value="AC">AC</option>
+                            <option value="AL">AL</option>
+                            <option value="AP">AP</option>
+                            <option value="AM">AM</option>
+                            <option value="BA">BA</option>
+                            <option value="CE">CE</option>
+                            <option value="DF">DF</option>
+                            <option value="ES">ES</option>
+                            <option value="GO">GO</option>
+                            <option value="MA">MA</option>
+                            <option value="MT">MT</option>
+                            <option value="MS">MS</option>
+                            <option value="MG">MG</option>
+                            <option value="PA">PA</option>
+                            <option value="PB">PB</option>
+                            <option value="PR">PR</option>
+                            <option value="PE">PE</option>
+                            <option value="PI">PI</option>
+                            <option value="RJ">RJ</option>
+                            <option value="RN">RN</option>
+                            <option value="RS">RS</option>
+                            <option value="RO">RO</option>
+                            <option value="RR">RR</option>
+                            <option value="SC">SC</option>
+                            <option value="SP">SP</option>
+                            <option value="SE">SE</option>
+                            <option value="TO">TO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerZip">CEP</label>
+                        <input type="text" id="customerZip" placeholder="00000-000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="customerNotes">Observações</label>
+                        <textarea id="customerNotes" rows="2"></textarea>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeCustomerModal()">Cancelar</button>
+                <button type="submit" form="customerForm" class="btn-save">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Orders Modal -->
+    <div class="modal-overlay" id="customerOrdersModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2 id="customerOrdersTitle">Pedidos do Cliente</h2>
+                <button class="modal-close" onclick="closeCustomerOrdersModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Data</th>
+                            <th>Itens</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerOrdersTable">
+                        <!-- Customer orders will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeCustomerOrdersModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">Nova Categoria</h2>
+                <button class="modal-close" onclick="closeCategoryModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="categoryForm" class="modal-body">
+                <input type="hidden" id="categoryId">
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="categoryName">Nome da Categoria *</label>
+                        <input type="text" id="categoryName" required placeholder="Ex: Cachorros">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categorySlug">Slug</label>
+                        <input type="text" id="categorySlug" placeholder="Ex: cachorros (gerado automaticamente)">
+                    </div>
+                    <div class="form-group">
+                        <label>Ícone da Categoria</label>
+                        <div class="category-icon-upload">
+                            <div class="icon-preview-box" id="categoryIconPreview">
+                                <img src="" alt="Ícone" id="categoryIconImg" style="display: none;">
+                                <span class="icon-placeholder" id="iconPlaceholder">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <span>Sem ícone</span>
+                                </span>
+                            </div>
+                            <div class="icon-upload-actions">
+                                <input type="file" id="categoryIconInput" accept="image/*" style="display: none;">
+                                <input type="hidden" id="categoryIcon" name="categoryIcon">
+                                <button type="button" class="btn-upload-icon" id="btnUploadIcon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                    Enviar Ícone
+                                </button>
+                                <button type="button" class="btn-remove-icon" id="btnRemoveIcon" style="display: none;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                    Remover
+                                </button>
+                            </div>
+                            <small class="icon-help">PNG ou JPG, máximo 500KB. Tamanho recomendado: 64x64px</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="categoryParent">Categoria Pai (opcional)</label>
+                        <select id="categoryParent">
+                            <option value="">-- Nenhuma (Categoria Principal) --</option>
+                            <!-- Parent categories will be loaded dynamically -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="categoryDescription">Descrição</label>
+                        <textarea id="categoryDescription" rows="2" placeholder="Descrição opcional da categoria..."></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="categoryActive" checked>
+                            <span class="toggle-switch"></span>
+                            Categoria Ativa
+                        </label>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeCategoryModal()">Cancelar</button>
+                <button type="submit" form="categoryForm" class="btn-save">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <h2>Confirmar Exclusão</h2>
+                <button class="modal-close" onclick="closeDeleteModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body delete-content">
+                <div class="delete-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </div>
+                <p>Tem certeza que deseja excluir:</p>
+                <strong id="deleteItemName"></strong>
+                <p class="delete-warning">Esta ação não pode ser desfeita.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeDeleteModal()">Cancelar</button>
+                <button type="button" class="btn-delete" id="confirmDeleteBtn">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Delete Confirmation Modal -->
+    <div class="modal-overlay" id="bulkDeleteModal">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <h2>Confirmar Exclusão em Massa</h2>
+                <button class="modal-close" onclick="closeBulkDeleteModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body bulk-delete-content">
+                <div class="delete-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </div>
+                <p class="delete-count"><span id="bulkDeleteCount">0</span> <span id="bulkDeleteType">item(s)</span></p>
+                <p>serão excluídos permanentemente:</p>
+                <ul class="delete-items-list" id="bulkDeleteItemsList">
+                    <!-- Items will be listed here -->
+                </ul>
+                <p class="delete-warning">⚠️ Esta ação não pode ser desfeita!</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeBulkDeleteModal()">Cancelar</button>
+                <button type="button" class="btn-delete" onclick="confirmBulkDelete()">Excluir Todos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Script de verificação de loja -->
+    <script>
+    (function() {
+        // Obter loja_id da URL ou localStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const lojaIdUrl = urlParams.get('loja');
+        const lojaIdStorage = localStorage.getItem('loja_id');
+        
+        // Priorizar URL, depois localStorage
+        const lojaId = lojaIdUrl || lojaIdStorage;
+        
+        if (!lojaId) {
+            // Sem loja selecionada - redirecionar para criar loja
+            alert('Nenhuma loja selecionada. Você será redirecionado para criar uma loja.');
+            window.location.href = 'criar-loja.html';
+            return;
+        }
+        
+        // Salvar no localStorage para persistir
+        localStorage.setItem('loja_id', lojaId);
+        
+        // Disponibilizar globalmente
+        window.LOJA_ID = lojaId;
+        
+        console.log('🏪 Loja ativa:', lojaId);
+    })();
+    </script>
+
+    <!-- Scripts -->
+    <script src="../js/produtos.js"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/loja-helper.js"></script>
+    <script src="../js/admin.js"></script>
+    
+    <!-- Category Icon Upload Script -->
+    <script>
+    (function() {
+        // DOM Elements
+        const iconInput = document.getElementById('categoryIconInput');
+        const iconHidden = document.getElementById('categoryIcon');
+        const iconPreview = document.getElementById('categoryIconPreview');
+        const iconImg = document.getElementById('categoryIconImg');
+        const iconPlaceholder = document.getElementById('iconPlaceholder');
+        const btnUpload = document.getElementById('btnUploadIcon');
+        const btnRemove = document.getElementById('btnRemoveIcon');
+        
+        if (!iconInput) return;
+        
+        // Click to upload
+        btnUpload?.addEventListener('click', function() {
+            iconInput.click();
+        });
+        
+        // Handle file selection
+        iconInput.addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione uma imagem (PNG, JPG, GIF)');
+                return;
+            }
+            
+            // Validate file size (500KB max)
+            if (file.size > 500 * 1024) {
+                alert('A imagem deve ter no máximo 500KB');
+                return;
+            }
+            
+            // Show loading
+            btnUpload.disabled = true;
+            btnUpload.innerHTML = '<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"></path></svg> Enviando...';
+            
+            try {
+                // Try to upload to Supabase Storage
+                const client = typeof getSupabaseClient === 'function' ? getSupabaseClient() : null;
+                
+                if (client) {
+                    const fileExt = file.name.split('.').pop();
+                    const fileName = `categoria_${Date.now()}.${fileExt}`;
+                    const filePath = `categorias/${fileName}`;
+                    
+                    const { data, error } = await client.storage
+                        .from('produtos')
+                        .upload(filePath, file, {
+                            cacheControl: '3600',
+                            upsert: true
+                        });
+                    
+                    if (error) {
+                        console.warn('Upload para Supabase falhou, usando base64:', error);
+                        // Fallback to base64
+                        await useBase64(file);
+                    } else {
+                        // Get public URL
+                        const { data: urlData } = client.storage
+                            .from('produtos')
+                            .getPublicUrl(filePath);
+                        
+                        setIconImage(urlData.publicUrl);
+                        console.log('✅ Ícone enviado para Supabase:', urlData.publicUrl);
+                    }
+                } else {
+                    // No Supabase, use base64
+                    await useBase64(file);
+                }
+            } catch (error) {
+                console.error('Erro no upload:', error);
+                // Fallback to base64
+                await useBase64(file);
+            }
+            
+            // Restore button
+            btnUpload.disabled = false;
+            btnUpload.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg> Enviar Ícone';
+        });
+        
+        // Convert to base64 as fallback
+        async function useBase64(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    setIconImage(e.target.result);
+                    console.log('✅ Ícone convertido para base64');
+                    resolve();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Set icon image
+        function setIconImage(url) {
+            if (iconImg) {
+                iconImg.src = url;
+                iconImg.style.display = 'block';
+            }
+            if (iconPlaceholder) {
+                iconPlaceholder.style.display = 'none';
+            }
+            if (iconPreview) {
+                iconPreview.classList.add('has-image');
+            }
+            if (iconHidden) {
+                iconHidden.value = url;
+            }
+            if (btnRemove) {
+                btnRemove.style.display = 'inline-flex';
+            }
+        }
+        
+        // Remove icon
+        btnRemove?.addEventListener('click', function() {
+            if (iconImg) {
+                iconImg.src = '';
+                iconImg.style.display = 'none';
+            }
+            if (iconPlaceholder) {
+                iconPlaceholder.style.display = 'flex';
+            }
+            if (iconPreview) {
+                iconPreview.classList.remove('has-image');
+            }
+            if (iconHidden) {
+                iconHidden.value = '';
+            }
+            if (iconInput) {
+                iconInput.value = '';
+            }
+            btnRemove.style.display = 'none';
+        });
+        
+        // Make setIconImage available globally for editing categories
+        window.setCategoryIcon = setIconImage;
+        window.clearCategoryIcon = function() {
+            btnRemove?.click();
+        };
+        
+        console.log('✅ Category icon upload initialized');
+    })();
+    </script>
+</body>
+</html>

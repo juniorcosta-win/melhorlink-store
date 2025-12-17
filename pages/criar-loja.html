@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Minha Loja - Plataforma</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/criar-loja.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="criar-loja-container">
+        <div class="criar-loja-card">
+            <!-- Header -->
+            <div class="header-criar-loja">
+                <div class="logo-plataforma">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h1>Criar Minha Loja</h1>
+                <p>Configure sua loja virtual em poucos passos</p>
+            </div>
+
+            <!-- Steps Indicator -->
+            <div class="steps-indicator">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Informações</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Personalização</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Confirmação</span>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="form-criar-loja" class="form-criar-loja">
+                <!-- Step 1: Informações Básicas -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-group">
+                        <label for="nome-loja">
+                            <i class="fas fa-tag"></i> Nome da Loja *
+                        </label>
+                        <input type="text" id="nome-loja" required placeholder="Ex: CicloPet, Moda Plus, Tech Store" maxlength="100">
+                        <small>Este nome aparecerá no header da sua loja</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slug-loja">
+                            <i class="fas fa-link"></i> Endereço da Loja *
+                        </label>
+                        <div class="slug-input-wrapper">
+                            <span class="slug-prefix" id="slug-prefix">seusite.com/loja/</span>
+                            <input type="text" id="slug-loja" required placeholder="minha-loja" maxlength="50">
+                        </div>
+                        <small id="slug-status" class="slug-status">
+                            <i class="fas fa-info-circle"></i> Use apenas letras minúsculas, números e hífen
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao-loja">
+                            <i class="fas fa-align-left"></i> Descrição da Loja
+                        </label>
+                        <textarea id="descricao-loja" placeholder="Descreva sua loja em poucas palavras (aparece em buscadores)" rows="3" maxlength="300"></textarea>
+                        <small><span id="descricao-count">0</span>/300 caracteres</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="segmento-loja">
+                            <i class="fas fa-industry"></i> Segmento
+                        </label>
+                        <select id="segmento-loja">
+                            <option value="">Selecione o segmento...</option>
+                            <option value="pet">Pet Shop</option>
+                            <option value="moda">Moda e Vestuário</option>
+                            <option value="eletronicos">Eletrônicos</option>
+                            <option value="alimentos">Alimentos e Bebidas</option>
+                            <option value="beleza">Beleza e Cosméticos</option>
+                            <option value="casa">Casa e Decoração</option>
+                            <option value="esportes">Esportes e Fitness</option>
+                            <option value="brinquedos">Brinquedos</option>
+                            <option value="livros">Livros e Papelaria</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-next" onclick="nextStep(2)">
+                            Próximo <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Personalização Rápida -->
+                <div class="form-step" id="step-2">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-palette"></i> Cor Principal da Loja
+                        </label>
+                        <div class="color-options">
+                            <label class="color-option">
+                                <input type="radio" name="cor-primaria" value="#4CAF50" checked>
+                                <span class="color-swatch" style="background: #4CAF50;"></span>
+                                <span class="color-name">Verde</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="cor-primaria" value="#2196F3">
+                                <span class="color-swatch" style="background: #2196F3;"></span>
+                                <span class="color-name">Azul</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="cor-primaria" value="#9C27B0">
+                                <span class="color-swatch" style="background: #9C27B0;"></span>
+                                <span class="color-name">Roxo</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="cor-primaria" value="#FF5722">
+                                <span class="color-swatch" style="background: #FF5722;"></span>
+                                <span class="color-name">Laranja</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="cor-primaria" value="#E91E63">
+                                <span class="color-swatch" style="background: #E91E63;"></span>
+                                <span class="color-name">Rosa</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="radio" name="cor-primaria" value="#607D8B">
+                                <span class="color-swatch" style="background: #607D8B;"></span>
+                                <span class="color-name">Cinza</span>
+                            </label>
+                        </div>
+                        <div class="custom-color-input">
+                            <label>
+                                <input type="radio" name="cor-primaria" value="custom" id="cor-custom-radio">
+                                <span>Cor personalizada:</span>
+                            </label>
+                            <input type="color" id="cor-custom" value="#667eea">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-loja">
+                            <i class="fas fa-envelope"></i> Email de Contato
+                        </label>
+                        <input type="email" id="email-loja" placeholder="contato@sualoja.com.br">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp-loja">
+                            <i class="fab fa-whatsapp"></i> WhatsApp (com DDD)
+                        </label>
+                        <input type="tel" id="whatsapp-loja" placeholder="11999999999" maxlength="11">
+                        <small>Apenas números, sem espaços ou símbolos</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-prev" onclick="prevStep(1)">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button type="button" class="btn-next" onclick="nextStep(3)">
+                            Próximo <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmação -->
+                <div class="form-step" id="step-3">
+                    <div class="confirmation-box">
+                        <h3><i class="fas fa-check-circle"></i> Resumo da sua Loja</h3>
+                        
+                        <div class="summary-item">
+                            <span class="summary-label">Nome:</span>
+                            <span class="summary-value" id="summary-nome">-</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span class="summary-label">Endereço:</span>
+                            <span class="summary-value" id="summary-slug">-</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span class="summary-label">Descrição:</span>
+                            <span class="summary-value" id="summary-descricao">-</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span class="summary-label">Cor Principal:</span>
+                            <span class="summary-value" id="summary-cor">
+                                <span class="color-preview"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="termos-loja" required>
+                            <span class="checkmark"></span>
+                            <span>Li e aceito os <a href="termos.html" target="_blank">termos de serviço</a> e a <a href="privacidade.html" target="_blank">política de privacidade</a></span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-prev" onclick="prevStep(2)">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button type="submit" class="btn-criar-loja" id="btn-criar-loja">
+                            <span class="btn-text">
+                                <i class="fas fa-rocket"></i> Criar Minha Loja
+                            </span>
+                            <span class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Criando...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Link para login -->
+            <div class="login-link">
+                <p>Já tem uma loja? <a href="login.html">Faça login</a></p>
+            </div>
+        </div>
+
+        <!-- Decoração -->
+        <div class="decoration-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/criar-loja.js"></script>
+</body>
+</html>

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - CicloPet - Finalize sua compra">
+    <title>Checkout - CicloPet</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Header (Same as index.html) -->
+    <header class="header" id="mainHeader">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-main">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <a href="../index.html">
+                            <span class="logo-icon">🐾</span>
+                            <span class="logo-text">CicloPet</span>
+                        </a>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <input 
+                            type="search" 
+                            class="search-input" 
+                            placeholder="Buscar produtos, marcas ou categorias..."
+                            aria-label="Buscar produtos"
+                            id="searchInput"
+                        >
+                        <button class="search-btn" aria-label="Buscar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Header Actions -->
+                    <div class="header-actions">
+                        <button class="header-action-btn" aria-label="Minha Conta" id="userBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="action-text">Conta</span>
+                        </button>
+                        <a href="carrinho.html" class="header-action-btn cart-btn" aria-label="Carrinho" id="cartBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span class="cart-badge" id="cartBadge">0</span>
+                            <span class="action-text">Carrinho</span>
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Navigation -->
+        <div class="header-bottom">
+            <div class="container">
+                <nav class="categories-nav" id="categoriesNav">
+                    <ul class="categories-list">
+                        <li><a href="../index.html#cachorros" class="category-link">
+                            <span class="category-icon">🐕</span>
+                            <span>Cachorros</span>
+                        </a></li>
+                        <li><a href="../index.html#gatos" class="category-link">
+                            <span class="category-icon">🐈</span>
+                            <span>Gatos</span>
+                        </a></li>
+                        <li><a href="../index.html#passaros" class="category-link">
+                            <span class="category-icon">🐦</span>
+                            <span>Pássaros</span>
+                        </a></li>
+                        <li><a href="../index.html#peixes" class="category-link">
+                            <span class="category-icon">🐠</span>
+                            <span>Peixes</span>
+                        </a></li>
+                        <li><a href="../index.html#outros" class="category-link">
+                            <span class="category-icon">🐾</span>
+                            <span>Outros</span>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Navigation -->
+                <nav class="mobile-nav" id="mobileNav">
+                    <div class="mobile-nav-header">
+                        <h3>Menu</h3>
+                        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar menu">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <ul class="mobile-nav-list">
+                        <li><a href="../index.html#cachorros" class="mobile-nav-link">
+                            <span class="category-icon">🐕</span>
+                            <span>Cachorros</span>
+                        </a></li>
+                        <li><a href="../index.html#gatos" class="mobile-nav-link">
+                            <span class="category-icon">🐈</span>
+                            <span>Gatos</span>
+                        </a></li>
+                        <li><a href="../index.html#passaros" class="mobile-nav-link">
+                            <span class="category-icon">🐦</span>
+                            <span>Pássaros</span>
+                        </a></li>
+                        <li><a href="../index.html#peixes" class="mobile-nav-link">
+                            <span class="category-icon">🐠</span>
+                            <span>Peixes</span>
+                        </a></li>
+                        <li><a href="../index.html#outros" class="mobile-nav-link">
+                            <span class="category-icon">🐾</span>
+                            <span>Outros</span>
+                        </a></li>
+                        <li class="mobile-nav-divider"></li>
+                        <li><a href="../index.html#sobre" class="mobile-nav-link">Sobre Nós</a></li>
+                        <li><a href="../index.html#contato" class="mobile-nav-link">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="checkout-page" id="main-content">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Navegação">
+                <ul class="breadcrumb-list">
+                    <li class="breadcrumb-item">
+                        <a href="../index.html">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="carrinho.html">Carrinho</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        <span>Checkout</span>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <span class="breadcrumb-future">Confirmação</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Progress Steps -->
+            <div class="checkout-progress">
+                <div class="progress-step completed">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Carrinho</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step active">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Checkout</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Confirmação</span>
+                </div>
+            </div>
+
+            <!-- Checkout Layout -->
+            <div class="checkout-layout">
+                <!-- Checkout Form -->
+                <div class="checkout-form-container">
+                    <form id="checkoutForm" class="checkout-form" novalidate>
+                        
+                        <!-- Delivery Information -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <span class="section-icon">📦</span>
+                                <h2 class="section-title">Informações de Entrega</h2>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="fullName" class="form-label">
+                                        Nome Completo <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="fullName" 
+                                        name="fullName" 
+                                        class="form-input"
+                                        placeholder="Digite seu nome completo"
+                                        required
+                                        autocomplete="name"
+                                    >
+                                    <span class="form-error" id="fullNameError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="form-label">
+                                        E-mail <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        class="form-input"
+                                        placeholder="seu@email.com"
+                                        required
+                                        autocomplete="email"
+                                    >
+                                    <span class="form-error" id="emailError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">
+                                        Telefone <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="tel" 
+                                        id="phone" 
+                                        name="phone" 
+                                        class="form-input"
+                                        placeholder="(11) 99999-9999"
+                                        required
+                                        autocomplete="tel"
+                                    >
+                                    <span class="form-error" id="phoneError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cep" class="form-label">
+                                        CEP <span class="required">*</span>
+                                    </label>
+                                    <div class="input-with-action">
+                                        <input 
+                                            type="text" 
+                                            id="cep" 
+                                            name="cep" 
+                                            class="form-input"
+                                            placeholder="00000-000"
+                                            required
+                                            autocomplete="postal-code"
+                                            maxlength="9"
+                                        >
+                                        <button type="button" class="btn-search-cep" id="searchCepBtn">
+                                            Buscar
+                                        </button>
+                                    </div>
+                                    <span class="form-error" id="cepError"></span>
+                                    <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" class="cep-link">
+                                        Não sei meu CEP
+                                    </a>
+                                </div>
+
+                                <div class="form-group address-group">
+                                    <label for="address" class="form-label">
+                                        Endereço <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="address" 
+                                        name="address" 
+                                        class="form-input"
+                                        placeholder="Rua, Avenida, etc."
+                                        required
+                                        autocomplete="street-address"
+                                    >
+                                    <span class="form-error" id="addressError"></span>
+                                </div>
+
+                                <div class="form-group number-group">
+                                    <label for="addressNumber" class="form-label">
+                                        Número <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="addressNumber" 
+                                        name="addressNumber" 
+                                        class="form-input"
+                                        placeholder="123"
+                                        required
+                                    >
+                                    <span class="form-error" id="addressNumberError"></span>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="complement" class="form-label">
+                                        Complemento
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="complement" 
+                                        name="complement" 
+                                        class="form-input"
+                                        placeholder="Apartamento, bloco, etc. (opcional)"
+                                        autocomplete="address-line2"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="neighborhood" class="form-label">
+                                        Bairro <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="neighborhood" 
+                                        name="neighborhood" 
+                                        class="form-input"
+                                        placeholder="Seu bairro"
+                                        required
+                                    >
+                                    <span class="form-error" id="neighborhoodError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="city" class="form-label">
+                                        Cidade <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="city" 
+                                        name="city" 
+                                        class="form-input"
+                                        placeholder="Sua cidade"
+                                        required
+                                        autocomplete="address-level2"
+                                    >
+                                    <span class="form-error" id="cityError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="state" class="form-label">
+                                        Estado <span class="required">*</span>
+                                    </label>
+                                    <select id="state" name="state" class="form-input form-select" required autocomplete="address-level1">
+                                        <option value="">Selecione</option>
+                                        <option value="AC">Acre</option>
+                                        <option value="AL">Alagoas</option>
+                                        <option value="AP">Amapá</option>
+                                        <option value="AM">Amazonas</option>
+                                        <option value="BA">Bahia</option>
+                                        <option value="CE">Ceará</option>
+                                        <option value="DF">Distrito Federal</option>
+                                        <option value="ES">Espírito Santo</option>
+                                        <option value="GO">Goiás</option>
+                                        <option value="MA">Maranhão</option>
+                                        <option value="MT">Mato Grosso</option>
+                                        <option value="MS">Mato Grosso do Sul</option>
+                                        <option value="MG">Minas Gerais</option>
+                                        <option value="PA">Pará</option>
+                                        <option value="PB">Paraíba</option>
+                                        <option value="PR">Paraná</option>
+                                        <option value="PE">Pernambuco</option>
+                                        <option value="PI">Piauí</option>
+                                        <option value="RJ">Rio de Janeiro</option>
+                                        <option value="RN">Rio Grande do Norte</option>
+                                        <option value="RS">Rio Grande do Sul</option>
+                                        <option value="RO">Rondônia</option>
+                                        <option value="RR">Roraima</option>
+                                        <option value="SC">Santa Catarina</option>
+                                        <option value="SP">São Paulo</option>
+                                        <option value="SE">Sergipe</option>
+                                        <option value="TO">Tocantins</option>
+                                    </select>
+                                    <span class="form-error" id="stateError"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Shipping Options -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <span class="section-icon">🚚</span>
+                                <h2 class="section-title">Opções de Frete</h2>
+                            </div>
+                            
+                            <div class="shipping-options">
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="express" data-price="15.00" data-label="Frete Rápido">
+                                    <div class="shipping-option-content">
+                                        <div class="shipping-info">
+                                            <span class="shipping-icon">🚀</span>
+                                            <div class="shipping-details">
+                                                <span class="shipping-name">Frete Rápido</span>
+                                                <span class="shipping-time">Entrega em 2-3 dias úteis</span>
+                                            </div>
+                                        </div>
+                                        <span class="shipping-price">R$ 15,00</span>
+                                    </div>
+                                </label>
+
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="standard" data-price="8.00" data-label="Frete Padrão" checked>
+                                    <div class="shipping-option-content">
+                                        <div class="shipping-info">
+                                            <span class="shipping-icon">📦</span>
+                                            <div class="shipping-details">
+                                                <span class="shipping-name">Frete Padrão</span>
+                                                <span class="shipping-time">Entrega em 5-7 dias úteis</span>
+                                            </div>
+                                        </div>
+                                        <span class="shipping-price">R$ 8,00</span>
+                                    </div>
+                                </label>
+
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="pickup" data-price="0" data-label="Retirada na Loja">
+                                    <div class="shipping-option-content">
+                                        <div class="shipping-info">
+                                            <span class="shipping-icon">🏪</span>
+                                            <div class="shipping-details">
+                                                <span class="shipping-name">Retirada na Loja</span>
+                                                <span class="shipping-time">Retire em nossa loja física</span>
+                                            </div>
+                                        </div>
+                                        <span class="shipping-price free">Grátis</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Payment Methods -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <span class="section-icon">💳</span>
+                                <h2 class="section-title">Forma de Pagamento</h2>
+                            </div>
+                            
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="credit" checked>
+                                    <div class="payment-option-content">
+                                        <span class="payment-icon">💳</span>
+                                        <span class="payment-name">Cartão de Crédito</span>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="pix">
+                                    <div class="payment-option-content">
+                                        <span class="payment-icon">📱</span>
+                                        <span class="payment-name">PIX</span>
+                                        <span class="payment-discount">5% de desconto</span>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="boleto">
+                                    <div class="payment-option-content">
+                                        <span class="payment-icon">📄</span>
+                                        <span class="payment-name">Boleto Bancário</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Credit Card Form -->
+                            <div class="payment-details" id="creditCardForm">
+                                <div class="card-preview">
+                                    <div class="card-front">
+                                        <div class="card-chip"></div>
+                                        <div class="card-number-preview" id="cardNumberPreview">•••• •••• •••• ••••</div>
+                                        <div class="card-info-preview">
+                                            <div class="card-holder-preview">
+                                                <span class="label">TITULAR</span>
+                                                <span class="value" id="cardHolderPreview">NOME DO TITULAR</span>
+                                            </div>
+                                            <div class="card-expiry-preview">
+                                                <span class="label">VALIDADE</span>
+                                                <span class="value" id="cardExpiryPreview">MM/AA</span>
+                                            </div>
+                                        </div>
+                                        <div class="card-brand" id="cardBrandPreview"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group full-width">
+                                        <label for="cardNumber" class="form-label">
+                                            Número do Cartão <span class="required">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="cardNumber" 
+                                            name="cardNumber" 
+                                            class="form-input"
+                                            placeholder="0000 0000 0000 0000"
+                                            maxlength="19"
+                                            autocomplete="cc-number"
+                                        >
+                                        <span class="form-error" id="cardNumberError"></span>
+                                    </div>
+
+                                    <div class="form-group full-width">
+                                        <label for="cardHolder" class="form-label">
+                                            Nome no Cartão <span class="required">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="cardHolder" 
+                                            name="cardHolder" 
+                                            class="form-input"
+                                            placeholder="Nome como está no cartão"
+                                            autocomplete="cc-name"
+                                        >
+                                        <span class="form-error" id="cardHolderError"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cardExpiry" class="form-label">
+                                            Validade <span class="required">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="cardExpiry" 
+                                            name="cardExpiry" 
+                                            class="form-input"
+                                            placeholder="MM/AA"
+                                            maxlength="5"
+                                            autocomplete="cc-exp"
+                                        >
+                                        <span class="form-error" id="cardExpiryError"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cardCvv" class="form-label">
+                                            CVV <span class="required">*</span>
+                                        </label>
+                                        <div class="input-with-tooltip">
+                                            <input 
+                                                type="text" 
+                                                id="cardCvv" 
+                                                name="cardCvv" 
+                                                class="form-input"
+                                                placeholder="000"
+                                                maxlength="4"
+                                                autocomplete="cc-csc"
+                                            >
+                                            <span class="cvv-tooltip" title="Código de 3 ou 4 dígitos no verso do cartão">?</span>
+                                        </div>
+                                        <span class="form-error" id="cardCvvError"></span>
+                                    </div>
+
+                                    <div class="form-group full-width">
+                                        <label for="installments" class="form-label">
+                                            Parcelas
+                                        </label>
+                                        <select id="installments" name="installments" class="form-input form-select">
+                                            <option value="1">1x sem juros</option>
+                                            <option value="2">2x sem juros</option>
+                                            <option value="3">3x sem juros</option>
+                                            <option value="4">4x sem juros</option>
+                                            <option value="5">5x sem juros</option>
+                                            <option value="6">6x sem juros</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PIX Form -->
+                            <div class="payment-details hidden" id="pixForm">
+                                <div class="pix-container">
+                                    <div class="pix-qrcode">
+                                        <div class="qrcode-placeholder" id="qrcodePlaceholder">
+                                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                                <rect width="150" height="150" fill="#f0f0f0"/>
+                                                <g fill="#333">
+                                                    <!-- QR Code Pattern Simulation -->
+                                                    <rect x="10" y="10" width="30" height="30"/>
+                                                    <rect x="110" y="10" width="30" height="30"/>
+                                                    <rect x="10" y="110" width="30" height="30"/>
+                                                    <rect x="15" y="15" width="20" height="20" fill="#f0f0f0"/>
+                                                    <rect x="115" y="15" width="20" height="20" fill="#f0f0f0"/>
+                                                    <rect x="15" y="115" width="20" height="20" fill="#f0f0f0"/>
+                                                    <rect x="20" y="20" width="10" height="10"/>
+                                                    <rect x="120" y="20" width="10" height="10"/>
+                                                    <rect x="20" y="120" width="10" height="10"/>
+                                                    <!-- Center pattern -->
+                                                    <rect x="50" y="50" width="10" height="10"/>
+                                                    <rect x="70" y="50" width="10" height="10"/>
+                                                    <rect x="90" y="50" width="10" height="10"/>
+                                                    <rect x="50" y="70" width="10" height="10"/>
+                                                    <rect x="70" y="70" width="10" height="10"/>
+                                                    <rect x="90" y="70" width="10" height="10"/>
+                                                    <rect x="50" y="90" width="10" height="10"/>
+                                                    <rect x="70" y="90" width="10" height="10"/>
+                                                    <rect x="90" y="90" width="10" height="10"/>
+                                                    <!-- Additional patterns -->
+                                                    <rect x="50" y="10" width="5" height="5"/>
+                                                    <rect x="60" y="10" width="5" height="5"/>
+                                                    <rect x="70" y="10" width="5" height="5"/>
+                                                    <rect x="80" y="10" width="5" height="5"/>
+                                                    <rect x="90" y="10" width="5" height="5"/>
+                                                    <rect x="50" y="20" width="5" height="5"/>
+                                                    <rect x="70" y="20" width="5" height="5"/>
+                                                    <rect x="90" y="20" width="5" height="5"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                        <p class="qrcode-instruction">Escaneie o QR Code com o app do seu banco</p>
+                                    </div>
+                                    <div class="pix-copy">
+                                        <p class="pix-copy-label">Ou copie o código PIX:</p>
+                                        <div class="pix-code-container">
+                                            <input type="text" class="pix-code" id="pixCode" value="00020126580014br.gov.bcb.pix0136ciclopet@pagamentos.com.br5204000053039865802BR5913CicloPet Ltda6009SAO PAULO62070503***6304" readonly>
+                                            <button type="button" class="btn-copy-pix" id="copyPixBtn">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                                </svg>
+                                                Copiar
+                                            </button>
+                                        </div>
+                                        <p class="pix-expiry">⏱️ Este código expira em <strong>30 minutos</strong></p>
+                                    </div>
+                                    <div class="pix-discount-info">
+                                        <span class="discount-badge">💰 5% OFF</span>
+                                        <p>Pagando com PIX você economiza <strong id="pixDiscountValue">R$ 0,00</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Boleto Form -->
+                            <div class="payment-details hidden" id="boletoForm">
+                                <div class="boleto-container">
+                                    <div class="boleto-icon">
+                                        <svg width="80" height="50" viewBox="0 0 80 50">
+                                            <rect width="80" height="50" rx="4" fill="#f8f9fa"/>
+                                            <rect x="8" y="8" width="3" height="34" fill="#333"/>
+                                            <rect x="13" y="8" width="1" height="34" fill="#333"/>
+                                            <rect x="16" y="8" width="4" height="34" fill="#333"/>
+                                            <rect x="22" y="8" width="2" height="34" fill="#333"/>
+                                            <rect x="26" y="8" width="1" height="34" fill="#333"/>
+                                            <rect x="29" y="8" width="3" height="34" fill="#333"/>
+                                            <rect x="34" y="8" width="1" height="34" fill="#333"/>
+                                            <rect x="37" y="8" width="2" height="34" fill="#333"/>
+                                            <rect x="41" y="8" width="4" height="34" fill="#333"/>
+                                            <rect x="47" y="8" width="1" height="34" fill="#333"/>
+                                            <rect x="50" y="8" width="2" height="34" fill="#333"/>
+                                            <rect x="54" y="8" width="3" height="34" fill="#333"/>
+                                            <rect x="59" y="8" width="1" height="34" fill="#333"/>
+                                            <rect x="62" y="8" width="2" height="34" fill="#333"/>
+                                            <rect x="66" y="8" width="4" height="34" fill="#333"/>
+                                            <rect x="72" y="8" width="1" height="34" fill="#333"/>
+                                        </svg>
+                                    </div>
+                                    <div class="boleto-info">
+                                        <h4>Boleto Bancário</h4>
+                                        <p>O boleto será gerado após a confirmação do pedido.</p>
+                                        <ul class="boleto-features">
+                                            <li>✓ Vencimento em 3 dias úteis</li>
+                                            <li>✓ Pagamento em qualquer banco</li>
+                                            <li>✓ Compensação em até 2 dias úteis</li>
+                                        </ul>
+                                        <p class="boleto-warning">
+                                            ⚠️ O pedido será reservado por 3 dias. Após o vencimento, será cancelado automaticamente.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <aside class="order-summary-sidebar">
+                    <div class="order-summary-sticky">
+                        <div class="order-summary-card">
+                            <h3 class="summary-title">Resumo do Pedido</h3>
+                            
+                            <div class="summary-products" id="summaryProducts">
+                                <!-- Products will be loaded via JS -->
+                                <div class="summary-product">
+                                    <div class="product-image">
+                                        <img src="https://placehold.co/60x60/e0e0e0/666666?text=Pet" alt="Produto">
+                                    </div>
+                                    <div class="product-info">
+                                        <span class="product-name">Ração Premium para Cães</span>
+                                        <span class="product-qty">Qtd: 2</span>
+                                    </div>
+                                    <span class="product-price">R$ 189,80</span>
+                                </div>
+                            </div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-row">
+                                <span class="summary-label">Subtotal</span>
+                                <span class="summary-value" id="summarySubtotal">R$ 0,00</span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="summary-label">Frete (<span id="shippingLabel">Padrão</span>)</span>
+                                <span class="summary-value" id="summaryShipping">R$ 8,00</span>
+                            </div>
+
+                            <div class="summary-row discount hidden" id="discountRow">
+                                <span class="summary-label">Desconto PIX (5%)</span>
+                                <span class="summary-value discount-value" id="summaryDiscount">- R$ 0,00</span>
+                            </div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-row total">
+                                <span class="summary-label">Total</span>
+                                <span class="summary-value" id="summaryTotal">R$ 0,00</span>
+                            </div>
+
+                            <div class="installments-info" id="installmentsInfo">
+                                <span>ou 6x de <strong id="installmentValue">R$ 0,00</strong> sem juros</span>
+                            </div>
+
+                            <button type="submit" form="checkoutForm" class="btn-checkout" id="btnCheckout">
+                                <span class="btn-icon">🔒</span>
+                                <span class="btn-text">Finalizar Pedido</span>
+                            </button>
+
+                            <div class="security-info">
+                                <span class="security-icon">🔒</span>
+                                <span>Pagamento 100% seguro</span>
+                            </div>
+
+                            <div class="summary-benefits">
+                                <div class="benefit">
+                                    <span class="benefit-icon">✓</span>
+                                    <span>Frete grátis acima de R$ 199</span>
+                                </div>
+                                <div class="benefit">
+                                    <span class="benefit-icon">✓</span>
+                                    <span>Devolução em até 7 dias</span>
+                                </div>
+                                <div class="benefit">
+                                    <span class="benefit-icon">✓</span>
+                                    <span>Entrega garantida</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-pro">
+        <!-- Newsletter Section -->
+        <div class="footer-newsletter">
+            <div class="container">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h3>🐾 Receba ofertas exclusivas!</h3>
+                        <p>Cadastre-se e ganhe 10% OFF na primeira compra</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="newsletter-input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Digite seu melhor e-mail" 
+                                class="newsletter-input"
+                                required
+                            >
+                            <button type="submit" class="newsletter-btn">
+                                Cadastrar
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer -->
+        <div class="footer-main-pro">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- Coluna 1: Sobre -->
+                    <div class="footer-column footer-about">
+                        <div class="footer-logo">
+                            <span class="logo-icon">🐾</span>
+                            <span class="logo-text">CicloPet</span>
+                        </div>
+                        <p class="footer-description">
+                            Tudo para seu pet em um só lugar! Qualidade, carinho e os melhores preços para cuidar de quem você ama.
+                        </p>
+                        <div class="footer-contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <span>Rua dos Pets, 1234 - São Paulo, SP</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span>(11) 99999-9999</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span>contato@ciclopet.com.br</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2: Institucional -->
+                    <div class="footer-column">
+                        <h4 class="footer-title">Institucional</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Sobre a CicloPet</a></li>
+                            <li><a href="#">Nossas Lojas</a></li>
+                            <li><a href="#">Trabalhe Conosco</a></li>
+                            <li><a href="#">Blog Pet</a></li>
+                            <li><a href="#">Programa de Afiliados</a></li>
+                            <li><a href="#">Política de Privacidade</a></li>
+                            <li><a href="#">Termos de Uso</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Coluna 3: Atendimento -->
+                    <div class="footer-column">
+                        <h4 class="footer-title">Atendimento</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Central de Ajuda</a></li>
+                            <li><a href="#">Como Comprar</a></li>
+                            <li><a href="#">Formas de Pagamento</a></li>
+                            <li><a href="#">Prazo de Entrega</a></li>
+                            <li><a href="#">Trocas e Devoluções</a></li>
+                            <li><a href="#">Rastrear Pedido</a></li>
+                            <li><a href="#">Fale Conosco</a></li>
+                        </ul>
+                        <div class="footer-hours">
+                            <strong>Horário de Atendimento:</strong>
+                            <p>Seg à Sex: 8h às 20h</p>
+                            <p>Sábado: 9h às 18h</p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 4: Redes Sociais e Pagamento -->
+                    <div class="footer-column">
+                        <h4 class="footer-title">Siga-nos</h4>
+                        <div class="social-links-pro">
+                            <a href="#" class="social-link facebook" title="Facebook">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link instagram" title="Instagram">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="18" cy="6" r="1.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link youtube" title="YouTube">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link whatsapp" title="WhatsApp">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <h4 class="footer-title mt-20">Formas de Pagamento</h4>
+                        <div class="payment-methods">
+                            <div class="payment-icon" title="Visa">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#1A1F71"/>
+                                    <text x="20" y="15" text-anchor="middle" fill="white" font-size="10" font-weight="bold">VISA</text>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Mastercard">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#f5f5f5"/>
+                                    <circle cx="15" cy="12" r="7" fill="#EB001B"/>
+                                    <circle cx="25" cy="12" r="7" fill="#F79E1B"/>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Pix">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#32BCAD"/>
+                                    <text x="20" y="15" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PIX</text>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Boleto">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#333"/>
+                                    <rect x="6" y="6" width="2" height="12" fill="white"/>
+                                    <rect x="10" y="6" width="1" height="12" fill="white"/>
+                                    <rect x="13" y="6" width="3" height="12" fill="white"/>
+                                    <rect x="18" y="6" width="1" height="12" fill="white"/>
+                                    <rect x="21" y="6" width="2" height="12" fill="white"/>
+                                    <rect x="25" y="6" width="1" height="12" fill="white"/>
+                                    <rect x="28" y="6" width="3" height="12" fill="white"/>
+                                    <rect x="33" y="6" width="1" height="12" fill="white"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h4 class="footer-title mt-20">Segurança</h4>
+                        <div class="security-seals">
+                            <div class="seal" title="Site Seguro">
+                                <span class="seal-icon">🔒</span>
+                                <span class="seal-text">Site<br>Seguro</span>
+                            </div>
+                            <div class="seal" title="Compra Garantida">
+                                <span class="seal-icon">✅</span>
+                                <span class="seal-text">Compra<br>Garantida</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom-pro">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>© 2025 <strong>CicloPet</strong> - Todos os direitos reservados.</p>
+                        <p class="cnpj">CNPJ: 00.000.000/0001-00 | Razão Social: CicloPet Comércio de Produtos para Animais LTDA</p>
+                    </div>
+                    <div class="footer-bottom-links">
+                        <a href="#">Política de Privacidade</a>
+                        <span class="divider">|</span>
+                        <a href="#">Termos de Uso</a>
+                        <span class="divider">|</span>
+                        <a href="#">Mapa do Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

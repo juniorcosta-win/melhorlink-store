@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalizar Loja - Admin</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-loja.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="admin-header">
+            <div class="header-left">
+                <a href="admin.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar ao Admin
+                </a>
+                <h1><i class="fas fa-store"></i> Personalizar Loja</h1>
+            </div>
+            <div class="header-actions">
+                <button id="btn-preview-loja" class="btn-secondary">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                <button id="btn-salvar-loja" class="btn-primary">
+                    <i class="fas fa-save"></i> Salvar Alterações
+                </button>
+            </div>
+        </div>
+
+        <!-- Status Message -->
+        <div id="status-message" class="status-message" style="display: none;"></div>
+
+        <!-- Tabs Navigation -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="identidade">
+                <i class="fas fa-image"></i> 
+                <span>Identidade</span>
+            </button>
+            <button class="tab-btn" data-tab="cores">
+                <i class="fas fa-palette"></i> 
+                <span>Cores</span>
+            </button>
+            <button class="tab-btn" data-tab="contato">
+                <i class="fas fa-phone"></i> 
+                <span>Contato</span>
+            </button>
+            <button class="tab-btn" data-tab="redes">
+                <i class="fas fa-share-alt"></i> 
+                <span>Redes Sociais</span>
+            </button>
+            <button class="tab-btn" data-tab="footer">
+                <i class="fas fa-window-minimize"></i> 
+                <span>Footer</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: IDENTIDADE -->
+        <div class="tab-content active" id="tab-identidade">
+            <div class="form-section">
+                <h2><i class="fas fa-info-circle"></i> Informações da Loja</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome-loja">Nome da Loja *</label>
+                        <input type="text" id="nome-loja" placeholder="Ex: CicloPet, Moda Plus, Tech Store" required>
+                        <small>Este nome aparecerá no header e título da página</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descricao-loja">Descrição / Tagline</label>
+                        <input type="text" id="descricao-loja" placeholder="Ex: Produtos premium para seus pets">
+                        <small>Uma frase curta que descreve sua loja</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-image"></i> Logo da Loja</h2>
+                <div class="upload-container">
+                    <div class="upload-area" id="upload-logo">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Clique ou arraste a logo aqui</p>
+                        <small>Recomendado: 200x200px, PNG ou JPG (máx. 2MB)</small>
+                        <input type="file" id="input-logo" accept="image/*" style="display: none;">
+                    </div>
+                    <div id="preview-logo" class="preview-area">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>Nenhuma logo selecionada</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-remove" id="btn-remove-logo" style="display: none;">
+                    <i class="fas fa-trash"></i> Remover Logo
+                </button>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-bookmark"></i> Favicon (Ícone da Aba)</h2>
+                <div class="upload-container">
+                    <div class="upload-area upload-small" id="upload-favicon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Clique ou arraste o favicon</p>
+                        <small>Recomendado: 64x64px, PNG</small>
+                        <input type="file" id="input-favicon" accept="image/*,.ico" style="display: none;">
+                    </div>
+                    <div id="preview-favicon" class="preview-area preview-small">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Nenhum favicon</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-remove" id="btn-remove-favicon" style="display: none;">
+                    <i class="fas fa-trash"></i> Remover Favicon
+                </button>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-panorama"></i> Banner Principal</h2>
+                <div class="upload-container upload-banner-container">
+                    <div class="upload-area upload-banner" id="upload-banner">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Clique ou arraste o banner aqui</p>
+                        <small>Recomendado: 1920x400px, JPG ou PNG (máx. 5MB)</small>
+                        <input type="file" id="input-banner" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div id="preview-banner" class="preview-area preview-banner">
+                    <div class="preview-placeholder">
+                        <i class="fas fa-panorama"></i>
+                        <span>Nenhum banner selecionado</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-remove" id="btn-remove-banner" style="display: none;">
+                    <i class="fas fa-trash"></i> Remover Banner
+                </button>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="banner-altura">Altura do Banner (px)</label>
+                    <input type="number" id="banner-altura" value="400" min="200" max="800" style="max-width: 150px;">
+                    <small>Entre 200px e 800px</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CORES -->
+        <div class="tab-content" id="tab-cores">
+            <div class="form-section">
+                <h2><i class="fas fa-palette"></i> Paleta de Cores</h2>
+                <p class="section-description">Customize as cores da sua loja. As alterações serão aplicadas em tempo real na prévia abaixo.</p>
+                
+                <div class="color-picker-group">
+                    <div class="color-picker-item">
+                        <label for="cor-primaria">
+                            <i class="fas fa-circle" style="color: var(--preview-primaria, #4CAF50);"></i>
+                            Cor Primária
+                        </label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="cor-primaria" value="#4CAF50">
+                            <input type="text" id="cor-primaria-text" value="#4CAF50" maxlength="7" class="color-hex">
+                        </div>
+                        <small>Botões principais, links e destaques</small>
+                    </div>
+                    
+                    <div class="color-picker-item">
+                        <label for="cor-secundaria">
+                            <i class="fas fa-circle" style="color: var(--preview-secundaria, #667eea);"></i>
+                            Cor Secundária
+                        </label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="cor-secundaria" value="#667eea">
+                            <input type="text" id="cor-secundaria-text" value="#667eea" maxlength="7" class="color-hex">
+                        </div>
+                        <small>Elementos secundários e hover</small>
+                    </div>
+                    
+                    <div class="color-picker-item">
+                        <label for="cor-destaque">
+                            <i class="fas fa-circle" style="color: var(--preview-destaque, #ff6b6b);"></i>
+                            Cor de Destaque
+                        </label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="cor-destaque" value="#ff6b6b">
+                            <input type="text" id="cor-destaque-text" value="#ff6b6b" maxlength="7" class="color-hex">
+                        </div>
+                        <small>Promoções, alertas e badges</small>
+                    </div>
+                    
+                    <div class="color-picker-item">
+                        <label for="cor-fundo">
+                            <i class="fas fa-square" style="color: var(--preview-fundo, #ffffff); border: 1px solid #ddd;"></i>
+                            Cor de Fundo
+                        </label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="cor-fundo" value="#ffffff">
+                            <input type="text" id="cor-fundo-text" value="#ffffff" maxlength="7" class="color-hex">
+                        </div>
+                        <small>Cor de fundo geral da página</small>
+                    </div>
+                </div>
+                
+                <!-- Preview das Cores -->
+                <div class="preview-cores" id="preview-cores">
+                    <h3><i class="fas fa-eye"></i> Prévia das Cores</h3>
+                    <div class="preview-content">
+                        <div class="preview-header-sample">
+                            <div class="preview-logo">🐾 <span id="preview-nome">CicloPet</span></div>
+                            <div class="preview-nav">
+                                <span>Home</span>
+                                <span>Produtos</span>
+                                <span>Contato</span>
+                            </div>
+                        </div>
+                        <div class="preview-buttons">
+                            <button class="btn-preview btn-preview-primary" id="btn-preview-primary">Comprar Agora</button>
+                            <button class="btn-preview btn-preview-secondary" id="btn-preview-secondary">Ver Mais</button>
+                            <span class="badge-preview" id="badge-preview-destaque">-20% OFF</span>
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-product">
+                                <div class="preview-product-img">📦</div>
+                                <div class="preview-product-info">
+                                    <h4>Produto Exemplo</h4>
+                                    <p class="preview-price">R$ 99,90</p>
+                                    <button class="btn-preview btn-preview-primary btn-small">Adicionar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botão Reset Cores -->
+                <button type="button" class="btn-secondary" id="btn-reset-cores" style="margin-top: 20px;">
+                    <i class="fas fa-undo"></i> Restaurar Cores Padrão
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 3: CONTATO -->
+        <div class="tab-content" id="tab-contato">
+            <div class="form-section">
+                <h2><i class="fas fa-address-card"></i> Informações de Contato</h2>
+                <p class="section-description">Estas informações serão exibidas no rodapé e página de contato.</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email-contato">
+                            <i class="fas fa-envelope"></i> Email de Contato
+                        </label>
+                        <input type="email" id="email-contato" placeholder="contato@sualoja.com.br">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefone-contato">
+                            <i class="fas fa-phone"></i> Telefone
+                        </label>
+                        <input type="tel" id="telefone-contato" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="endereco">
+                        <i class="fas fa-map-marker-alt"></i> Endereço
+                    </label>
+                    <textarea id="endereco" placeholder="Rua, número, bairro&#10;Cidade - Estado&#10;CEP: 00000-000" rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: REDES SOCIAIS -->
+        <div class="tab-content" id="tab-redes">
+            <div class="form-section">
+                <h2><i class="fas fa-share-alt"></i> Redes Sociais</h2>
+                <p class="section-description">Adicione os links das redes sociais da sua loja. Os ícones aparecerão no rodapé.</p>
+                
+                <div class="social-grid">
+                    <div class="form-group social-input">
+                        <label for="facebook-url">
+                            <i class="fab fa-facebook" style="color: #1877F2;"></i> Facebook
+                        </label>
+                        <input type="url" id="facebook-url" placeholder="https://facebook.com/sua-pagina">
+                    </div>
+                    
+                    <div class="form-group social-input">
+                        <label for="instagram-url">
+                            <i class="fab fa-instagram" style="color: #E4405F;"></i> Instagram
+                        </label>
+                        <input type="url" id="instagram-url" placeholder="https://instagram.com/seu-perfil">
+                    </div>
+                    
+                    <div class="form-group social-input">
+                        <label for="whatsapp-url">
+                            <i class="fab fa-whatsapp" style="color: #25D366;"></i> WhatsApp
+                        </label>
+                        <input type="url" id="whatsapp-url" placeholder="https://wa.me/5511999999999">
+                        <small>Use o formato: https://wa.me/55 + DDD + número</small>
+                    </div>
+                    
+                    <div class="form-group social-input">
+                        <label for="twitter-url">
+                            <i class="fab fa-twitter" style="color: #1DA1F2;"></i> Twitter / X
+                        </label>
+                        <input type="url" id="twitter-url" placeholder="https://twitter.com/seu-perfil">
+                    </div>
+                    
+                    <div class="form-group social-input">
+                        <label for="youtube-url">
+                            <i class="fab fa-youtube" style="color: #FF0000;"></i> YouTube
+                        </label>
+                        <input type="url" id="youtube-url" placeholder="https://youtube.com/seu-canal">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: FOOTER -->
+        <div class="tab-content" id="tab-footer">
+            <div class="form-section">
+                <h2><i class="fas fa-window-minimize"></i> Rodapé (Footer)</h2>
+                <p class="section-description">Configure o texto e informações que aparecerão no rodapé da loja.</p>
+                
+                <div class="form-group">
+                    <label for="texto-footer">Texto do Rodapé</label>
+                    <textarea id="texto-footer" placeholder="© 2024 Sua Loja - Todos os direitos reservados" rows="4"></textarea>
+                    <small>Você pode usar o ano atual com {ano}. Ex: © {ano} Minha Loja</small>
+                </div>
+                
+                <div class="footer-preview">
+                    <h3><i class="fas fa-eye"></i> Prévia do Rodapé</h3>
+                    <div class="footer-preview-content" id="footer-preview-content">
+                        <div class="footer-preview-social">
+                            <i class="fab fa-facebook"></i>
+                            <i class="fab fa-instagram"></i>
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <p id="footer-preview-text">© 2024 CicloPet - Todos os direitos reservados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Salvando...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/admin-loja.js"></script>
+</body>
+</html>

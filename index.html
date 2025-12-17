@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CicloPet - Sua loja virtual de produtos para pets com os melhores preços">
+    <meta name="keywords" content="pet shop, produtos pet, ração, brinquedos, acessórios">
+    <title>CicloPet - Loja Virtual de Produtos Pet</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Ensure product cards are visible */
+        #productsGrid .product-card {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        #productsGrid .product-card .product-image-wrapper {
+            display: block;
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        #productsGrid .product-card .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        #productsGrid .product-card .product-content {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        #productsGrid .product-card .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        #productsGrid .product-card .product-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+        #productsGrid .product-card .price-current {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary-dark, #388E3C);
+        }
+        #productsGrid .product-card .price-old {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+        #productsGrid .product-card .btn-add-cart {
+            background: var(--color-primary, #4CAF50);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+        #productsGrid .product-card .btn-add-cart:hover {
+            background: var(--color-primary-dark, #388E3C);
+        }
+        #productsGrid .product-card .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--color-secondary, #FF9800);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+        #productsGrid .product-card .stars .star.filled {
+            color: #FFA726;
+        }
+        #productsGrid .product-card .installment {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* User Auth Actions Styles */
+        .user-auth-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .header-action-btn.login-btn,
+        .header-action-btn.cadastro-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .header-action-btn.login-btn {
+            background: transparent;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .header-action-btn.login-btn:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+        
+        .header-action-btn.cadastro-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+        
+        .header-action-btn.cadastro-btn:hover {
+            background: linear-gradient(135deg, #45a049 0%, #388E3C 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+        
+        .user-logged-area {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .user-auth-actions {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .header-action-btn.login-btn .action-text,
+            .header-action-btn.cadastro-btn .action-text {
+                display: none;
+            }
+            
+            .header-action-btn.login-btn,
+            .header-action-btn.cadastro-btn {
+                padding: 8px;
+                border-radius: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-main">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <a href="/">
+                            <span class="logo-icon">🐾</span>
+                            <span class="logo-text">CicloPet</span>
+                        </a>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <input 
+                            type="search" 
+                            class="search-input" 
+                            placeholder="Buscar produtos, marcas ou categorias..."
+                            aria-label="Buscar produtos"
+                            id="searchInput"
+                        >
+                        <button class="search-btn" aria-label="Buscar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Header Actions -->
+                    <div class="header-actions">
+                        <!-- User Auth Actions -->
+                        <div class="user-auth-actions" id="userAuthActions">
+                            <a href="pages/login.html" class="header-action-btn login-btn" id="loginBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                                    <polyline points="10 17 15 12 10 7"></polyline>
+                                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                                </svg>
+                                <span class="action-text">Entrar</span>
+                            </a>
+                            <a href="pages/cadastro.html" class="header-action-btn cadastro-btn" id="cadastroBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="8.5" cy="7" r="4"></circle>
+                                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                                </svg>
+                                <span class="action-text">Cadastre-se</span>
+                            </a>
+                        </div>
+                        <!-- Logged User Area (hidden by default) -->
+                        <div class="user-logged-area" id="userLoggedArea" style="display: none;">
+                            <button class="header-action-btn user-menu-btn" id="userMenuBtn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span class="action-text" id="userName">Minha Conta</span>
+                            </button>
+                        </div>
+                        <a href="pages/carrinho.html" class="header-action-btn cart-btn" aria-label="Carrinho" id="cartBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span class="cart-badge" id="cartBadge">0</span>
+                            <span class="action-text">Carrinho</span>
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Navigation - Loaded dynamically from admin -->
+        <div class="header-bottom">
+            <div class="container">
+                <nav class="categories-nav" id="categoriesNav">
+                    <ul class="categories-list" id="categoriesList">
+                        <!-- Categorias serão carregadas dinamicamente do Supabase -->
+                    </ul>
+                </nav>
+
+                <!-- Mobile Navigation -->
+                <nav class="mobile-nav" id="mobileNav">
+                    <div class="mobile-nav-header">
+                        <h3>Menu</h3>
+                        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar menu">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <ul class="mobile-nav-list" id="mobileNavList">
+                        <!-- Categorias serão carregadas dinamicamente do Supabase -->
+                        <li class="mobile-nav-divider"></li>
+                        <li><a href="#sobre" class="mobile-nav-link">Sobre Nós</a></li>
+                        <li><a href="#contato" class="mobile-nav-link">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Carousel Section -->
+        <section class="hero-carousel" id="home">
+        <div class="carousel-container">
+            <!-- Carousel Slides -->
+            <div class="carousel-slides" id="carouselSlides">
+                <!-- Slide 1 -->
+                <div class="carousel-slide active">
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="slide-text">
+                                <span class="slide-badge">🎉 Promoção Especial</span>
+                                <h2 class="slide-title">Até 50% OFF em Rações Premium</h2>
+                                <p class="slide-description">As melhores marcas com descontos imperdíveis. Cuide do seu pet com qualidade!</p>
+                                <button class="btn btn-primary">Aproveitar Agora</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-bg" style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.9) 0%, rgba(129, 199, 132, 0.9) 100%), url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&h=600&fit=crop') center/cover;"></div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="slide-text">
+                                <span class="slide-badge">🐕 Novidades</span>
+                                <h2 class="slide-title">Brinquedos Interativos para seu Pet</h2>
+                                <p class="slide-description">Diversão garantida com os brinquedos mais modernos e seguros do mercado.</p>
+                                <button class="btn btn-primary">Conferir Produtos</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-bg" style="background: linear-gradient(135deg, rgba(255, 152, 0, 0.9) 0%, rgba(255, 183, 77, 0.9) 100%), url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&h=600&fit=crop') center/cover;"></div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="slide-text">
+                                <span class="slide-badge">🚚 Frete Grátis</span>
+                                <h2 class="slide-title">Entrega Rápida em Todo Brasil</h2>
+                                <p class="slide-description">Frete grátis em compras acima de R$ 99. Receba em casa com segurança!</p>
+                                <button class="btn btn-primary">Comprar Agora</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-bg" style="background: linear-gradient(135deg, rgba(66, 165, 245, 0.9) 0%, rgba(100, 181, 246, 0.9) 100%), url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1200&h=600&fit=crop') center/cover;"></div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="carousel-slide">
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="slide-text">
+                                <span class="slide-badge">🐈 Cuidados Especiais</span>
+                                <h2 class="slide-title">Produtos de Higiene e Beleza Pet</h2>
+                                <p class="slide-description">Shampoos, condicionadores e acessórios para deixar seu pet sempre lindo!</p>
+                                <button class="btn btn-primary">Ver Coleção</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-bg" style="background: linear-gradient(135deg, rgba(156, 39, 176, 0.85) 0%, rgba(186, 104, 200, 0.85) 100%), url('https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&h=600&fit=crop') center/cover;"></div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Slide anterior">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="carousel-arrow carousel-next" id="carouselNext" aria-label="Próximo slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+
+            <!-- Dots Indicators -->
+            <div class="carousel-dots" id="carouselDots">
+                <button class="carousel-dot active" data-slide="0" aria-label="Ir para slide 1"></button>
+                <button class="carousel-dot" data-slide="1" aria-label="Ir para slide 2"></button>
+                <button class="carousel-dot" data-slide="2" aria-label="Ir para slide 3"></button>
+                <button class="carousel-dot" data-slide="3" aria-label="Ir para slide 4"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produtos" style="padding: 60px 0; background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 40px; font-size: 2rem; color: #333;">Produtos em Destaque</h2>
+            <div class="products-grid" id="productsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px;">
+                <!-- Products will be dynamically generated by JavaScript from produtos.js -->
+                <!-- Loading state -->
+                <div class="products-loading" id="productsLoading">
+                    <div class="loading-spinner"></div>
+                    <p>Carregando produtos...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre a CicloPet</h2>
+            <div class="about-content">
+                <p>Somos uma loja especializada em produtos para pets, oferecendo qualidade e os melhores preços do mercado. Nossa missão é proporcionar bem-estar e felicidade para seu melhor amigo.</p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h3>Entrega Rápida</h3>
+                        <p>Enviamos para todo o Brasil</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h3>Produtos de Qualidade</h3>
+                        <p>Marcas confiáveis e testadas</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h3>Atendimento Especializado</h3>
+                        <p>Equipe pronta para ajudar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer Profissional -->
+    <footer class="footer-pro">
+        <!-- Newsletter Section -->
+        <div class="footer-newsletter">
+            <div class="container">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h3>📬 Receba Ofertas Exclusivas!</h3>
+                        <p>Cadastre-se e ganhe 10% de desconto na primeira compra</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="newsletter-input-group">
+                            <input type="email" placeholder="Digite seu melhor e-mail" required id="newsletterEmail">
+                            <button type="submit" class="btn-newsletter">
+                                Cadastrar
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <label class="newsletter-consent">
+                            <input type="checkbox" required>
+                            <span>Aceito receber e-mails promocionais da CicloPet</span>
+                        </label>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer -->
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- Coluna 1: Institucional -->
+                    <div class="footer-column">
+                        <div class="footer-logo">
+                            <span class="logo-icon">🐾</span>
+                            <span class="logo-text">CicloPet</span>
+                        </div>
+                        <p class="footer-description">
+                            Tudo para seu pet em um só lugar! Qualidade, carinho e os melhores preços para cuidar de quem você ama.
+                        </p>
+                        <div class="footer-contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <span>Rua dos Pets, 1234 - São Paulo, SP</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span>(11) 99999-9999</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span>contato@ciclopet.com.br</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2: Institucional -->
+                    <div class="footer-column">
+                        <h4 class="footer-title">Institucional</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Sobre a CicloPet</a></li>
+                            <li><a href="#">Nossas Lojas</a></li>
+                            <li><a href="#">Trabalhe Conosco</a></li>
+                            <li><a href="#">Blog Pet</a></li>
+                            <li><a href="#">Programa de Afiliados</a></li>
+                            <li><a href="#">Política de Privacidade</a></li>
+                            <li><a href="#">Termos de Uso</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Coluna 3: Atendimento -->
+                    <div class="footer-column">
+                        <h4 class="footer-title">Atendimento</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Central de Ajuda</a></li>
+                            <li><a href="#">Como Comprar</a></li>
+                            <li><a href="#">Formas de Pagamento</a></li>
+                            <li><a href="#">Prazo de Entrega</a></li>
+                            <li><a href="#">Trocas e Devoluções</a></li>
+                            <li><a href="#">Rastrear Pedido</a></li>
+                            <li><a href="#">Fale Conosco</a></li>
+                        </ul>
+                        <div class="footer-hours">
+                            <strong>Horário de Atendimento:</strong>
+                            <p>Seg à Sex: 8h às 20h</p>
+                            <p>Sábado: 9h às 18h</p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 4: Redes Sociais e Pagamento -->
+                    <div class="footer-column">
+                        <h4 class="footer-title">Siga-nos</h4>
+                        <div class="social-links-pro">
+                            <a href="#" class="social-link facebook" title="Facebook">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link instagram" title="Instagram">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="18" cy="6" r="1.5"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link youtube" title="YouTube">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link tiktok" title="TikTok">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link whatsapp" title="WhatsApp">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <h4 class="footer-title mt-20">Formas de Pagamento</h4>
+                        <div class="payment-methods">
+                            <div class="payment-icon" title="Visa">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#1A1F71"/>
+                                    <text x="20" y="15" text-anchor="middle" fill="white" font-size="10" font-weight="bold">VISA</text>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Mastercard">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#f5f5f5"/>
+                                    <circle cx="15" cy="12" r="7" fill="#EB001B"/>
+                                    <circle cx="25" cy="12" r="7" fill="#F79E1B"/>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="American Express">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#006FCF"/>
+                                    <text x="20" y="15" text-anchor="middle" fill="white" font-size="7" font-weight="bold">AMEX</text>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Elo">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#000"/>
+                                    <text x="20" y="15" text-anchor="middle" fill="#FFCB05" font-size="10" font-weight="bold">elo</text>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Pix">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#32BCAD"/>
+                                    <text x="20" y="15" text-anchor="middle" fill="white" font-size="9" font-weight="bold">PIX</text>
+                                </svg>
+                            </div>
+                            <div class="payment-icon" title="Boleto">
+                                <svg width="40" height="24" viewBox="0 0 40 24">
+                                    <rect width="40" height="24" rx="4" fill="#333"/>
+                                    <rect x="6" y="6" width="2" height="12" fill="white"/>
+                                    <rect x="10" y="6" width="1" height="12" fill="white"/>
+                                    <rect x="13" y="6" width="3" height="12" fill="white"/>
+                                    <rect x="18" y="6" width="1" height="12" fill="white"/>
+                                    <rect x="21" y="6" width="2" height="12" fill="white"/>
+                                    <rect x="25" y="6" width="1" height="12" fill="white"/>
+                                    <rect x="28" y="6" width="3" height="12" fill="white"/>
+                                    <rect x="33" y="6" width="1" height="12" fill="white"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h4 class="footer-title mt-20">Segurança</h4>
+                        <div class="security-seals">
+                            <div class="seal" title="Site Seguro">
+                                <span class="seal-icon">🔒</span>
+                                <span class="seal-text">Site<br>Seguro</span>
+                            </div>
+                            <div class="seal" title="Compra Garantida">
+                                <span class="seal-icon">✅</span>
+                                <span class="seal-text">Compra<br>Garantida</span>
+                            </div>
+                            <div class="seal" title="Proteção de Dados">
+                                <span class="seal-icon">🛡️</span>
+                                <span class="seal-text">Dados<br>Protegidos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom-pro">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>© 2025 <strong>CicloPet</strong> - Todos os direitos reservados.</p>
+                        <p class="cnpj">CNPJ: 00.000.000/0001-00 | Razão Social: CicloPet Comércio de Produtos para Animais LTDA</p>
+                    </div>
+                    <div class="footer-bottom-links">
+                        <a href="#">Política de Privacidade</a>
+                        <span class="divider">|</span>
+                        <a href="#">Termos de Uso</a>
+                        <span class="divider">|</span>
+                        <a href="#">Cookies</a>
+                        <span class="divider">|</span>
+                        <a href="#">Mapa do Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mini Cart Sidebar -->
+    <div class="mini-cart-overlay" id="miniCartOverlay"></div>
+    <aside class="mini-cart" id="miniCart">
+        <div class="mini-cart-header">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                Meu Carrinho
+                <span class="mini-cart-count" id="miniCartCount">(0)</span>
+            </h3>
+            <button class="mini-cart-close" id="miniCartClose" aria-label="Fechar carrinho">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="mini-cart-body" id="miniCartBody">
+            <!-- Empty State -->
+            <div class="mini-cart-empty" id="miniCartEmpty">
+                <span class="empty-icon">🛒</span>
+                <p>Seu carrinho está vazio</p>
+                <span class="empty-hint">Adicione produtos incríveis para seu pet!</span>
+            </div>
+            
+            <!-- Cart Items -->
+            <div class="mini-cart-items" id="miniCartItems">
+                <!-- Items will be rendered here by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="mini-cart-footer" id="miniCartFooter">
+            <div class="mini-cart-subtotal">
+                <span>Subtotal:</span>
+                <strong id="miniCartSubtotal">R$ 0,00</strong>
+            </div>
+            <div class="mini-cart-shipping-hint">
+                <span id="miniCartShippingHint">Frete grátis acima de R$ 199</span>
+            </div>
+            <div class="mini-cart-actions">
+                <a href="pages/carrinho.html" class="btn-view-cart">Ver Carrinho</a>
+                <a href="pages/carrinho.html#checkout" class="btn-checkout">Finalizar Compra</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Dedicated script for rendering featured products from Supabase -->
+    <script>
+    /**
+     * CicloPet - Load Products from Supabase
+     * Primary source: Supabase database
+     * Uses global client from supabase-config.js
+     */
+    
+    // Supabase config inline (to avoid dependency issues)
+    const STORE_SUPABASE_URL = 'https://ltafhywhwuociqzpmkef.supabase.co';
+    const STORE_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0YWZoeXdod3VvY2lxenBta2VmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2NjQ2MjcsImV4cCI6MjA4MTI0MDYyN30.LnYKeqTuLj8gsjNPQB8CdUNL_KL3-nZlR2au5L2FcPY';
+    
+    let _storeClient = null;
+    
+    function getStoreSupabase() {
+        if (_storeClient) return _storeClient;
+        
+        // Try global client first
+        if (typeof getSupabaseClient === 'function') {
+            const client = getSupabaseClient();
+            if (client) {
+                _storeClient = client;
+                return _storeClient;
+            }
+        }
+        
+        // Create own client if global not available
+        if (typeof supabase !== 'undefined' && supabase.createClient) {
+            _storeClient = supabase.createClient(STORE_SUPABASE_URL, STORE_SUPABASE_KEY);
+            console.log('✅ Store Supabase client created');
+            return _storeClient;
+        }
+        
+        console.error('❌ Supabase library not loaded');
+        return null;
+    }
+    
+    // Loading state HTML
+    const loadingHTML = `
+        <div class="products-loading" style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+            <div class="loading-spinner" style="width: 40px; height: 40px; border: 3px solid #e0e0e0; border-top-color: #4CAF50; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div>
+            <p style="color: #666; font-size: 16px;">Carregando produtos...</p>
+        </div>
+        <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+    `;
+    
+    // Error state HTML with retry button
+    function errorHTML(message) {
+        return `
+            <div class="products-error" style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" style="margin-bottom: 16px;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p style="color: #333; font-size: 16px; margin-bottom: 16px;">${message}</p>
+                <button onclick="renderProdutosDestaque()" style="background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    Tentar Novamente
+                </button>
+            </div>
+        `;
+    }
+    
+    // Empty state HTML
+    const emptyHTML = `
+        <div class="products-empty" style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="1.5" style="margin-bottom: 16px;">
+                <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            <p style="color: #666; font-size: 18px; margin-bottom: 8px;">Nenhum produto cadastrado ainda</p>
+            <p style="color: #999; font-size: 14px;">Os produtos aparecerão aqui quando forem adicionados pelo administrador.</p>
+        </div>
+    `;
+    
+    /**
+     * Fetch products directly from Supabase
+     */
+    async function carregarProdutosDoSupabase() {
+        const client = getStoreSupabase();
+        
+        if (!client) {
+            console.error('❌ Supabase client não disponível');
+            throw new Error('Supabase não disponível');
+        }
+        
+        console.log('🔄 Buscando produtos do Supabase...');
+        
+        // Simple query - get all products
+        const { data, error } = await client
+            .from('produtos')
+            .select('*')
+            .order('created_at', { ascending: false });
+        
+        if (error) {
+            console.error('❌ Erro ao buscar produtos:', error);
+            throw error;
+        }
+        
+        console.log('✅ Produtos encontrados:', data?.length || 0);
+        if (data && data.length > 0) {
+            console.log('📦 Primeiro produto:', data[0].nome);
+        }
+        return data || [];
+    }
+    
+    /**
+     * Fetch single product by ID
+     */
+    async function carregarProdutoPorIdStore(productId) {
+        const client = getStoreSupabase();
+        
+        if (!client) {
+            throw new Error('Supabase não disponível');
+        }
+        
+        const { data, error } = await client
+            .from('produtos')
+            .select('*')
+            .eq('id', productId)
+            .single();
+        
+        if (error) {
+            console.error('❌ Erro ao buscar produto:', error);
+            throw error;
+        }
+        
+        return data;
+    }
+    
+    // Store products globally for cart functionality
+    window.produtosSupabase = [];
+    
+    /**
+     * Main render function
+     */
+    async function renderProdutosDestaque() {
+        const container = document.getElementById('productsGrid');
+        
+        if (!container) {
+            console.error('❌ Container #productsGrid não encontrado');
+            return;
+        }
+        
+        // Show loading state
+        container.innerHTML = loadingHTML;
+        
+        try {
+            // Fetch products from Supabase
+            const produtos = await carregarProdutosDoSupabase();
+            
+            // Store globally for cart
+            window.produtosSupabase = produtos;
+            
+            // Check if we have products
+            if (!produtos || produtos.length === 0) {
+                console.log('ℹ️ Nenhum produto cadastrado');
+                container.innerHTML = emptyHTML;
+                return;
+            }
+            
+            // Get featured products (max 8)
+            const featuredProducts = produtos.slice(0, 8);
+            
+            console.log(`✅ Exibindo ${featuredProducts.length} produtos do Supabase`);
+            
+            // Render products
+            renderProductCards(container, featuredProducts);
+            
+        } catch (error) {
+            console.error('❌ Erro ao carregar produtos:', error);
+            container.innerHTML = errorHTML('Erro ao carregar produtos. Tente novamente.');
+        }
+    }
+    
+    /**
+     * Render product cards HTML
+     */
+    function renderProductCards(container, produtos) {
+        // Helper functions
+        function calcDesconto(preco, precoAntigo) {
+            if (!precoAntigo || precoAntigo <= preco) return 0;
+            return Math.round(((precoAntigo - preco) / precoAntigo) * 100);
+        }
+        
+        function formatPrice(value) {
+            return parseFloat(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
+        function generateStars(rating) {
+            const r = parseFloat(rating) || 5;
+            const fullStars = Math.floor(r);
+            const hasHalf = r % 1 >= 0.5;
+            let html = '';
+            for (let i = 0; i < fullStars; i++) html += '<span class="star filled">★</span>';
+            if (hasHalf) html += '<span class="star half">★</span>';
+            for (let i = fullStars + (hasHalf ? 1 : 0); i < 5; i++) html += '<span class="star">★</span>';
+            return html;
+        }
+        
+        // Get product image (handle JSONB imagens array)
+        function getProductImage(produto) {
+            let imgUrl = null;
+            
+            // Try imagem_principal first (main image URL)
+            if (produto.imagem_principal && typeof produto.imagem_principal === 'string' && produto.imagem_principal.trim() !== '') {
+                imgUrl = produto.imagem_principal;
+            }
+            // Try imagem field (legacy)
+            else if (produto.imagem && typeof produto.imagem === 'string' && produto.imagem.trim() !== '') {
+                imgUrl = produto.imagem;
+            }
+            // Try imagens array (JSONB)
+            else if (produto.imagens) {
+                let imagens = produto.imagens;
+                if (typeof imagens === 'string') {
+                    try { imagens = JSON.parse(imagens); } catch(e) {}
+                }
+                if (Array.isArray(imagens) && imagens.length > 0 && imagens[0]) {
+                    imgUrl = imagens[0];
+                }
+            }
+            
+            // Validate URL or use placeholder
+            if (imgUrl && (imgUrl.startsWith('http://') || imgUrl.startsWith('https://') || imgUrl.startsWith('data:'))) {
+                return imgUrl;
+            }
+            
+            // Default placeholder
+            return 'https://placehold.co/300x300/4CAF50/FFFFFF?text=CicloPet';
+        }
+        
+        // Generate HTML for all products
+        let html = '';
+        produtos.forEach((produto, index) => {
+            const preco = parseFloat(produto.preco) || 0;
+            const precoBase = parseFloat(produto.preco_base) || 0;
+            const descontoPercent = parseFloat(produto.desconto) || 0;
+            const precoAntigo = parseFloat(produto.preco_antigo) || 0;
+            
+            // Priority: desconto % > preco_antigo comparison
+            const desconto = descontoPercent > 0 ? descontoPercent : calcDesconto(preco, precoAntigo);
+            const precoRiscado = descontoPercent > 0 && precoBase > 0 ? precoBase : precoAntigo;
+            
+            const parcela = (preco / 3).toFixed(2).replace('.', ',');
+            const imagem = getProductImage(produto);
+            const rating = produto.avaliacoes || 5;
+            const reviewCount = produto.num_avaliacoes || 0;
+            
+            // Debug: log image URL
+            console.log(`📷 Produto "${produto.nome}" - imagem:`, imagem, '| imagem_principal:', produto.imagem_principal, '| imagens:', produto.imagens);
+            
+            html += `
+                <article class="product-card" data-produto-id="${produto.id}" style="opacity: 1 !important; visibility: visible !important; transform: none !important;">
+                    <a href="pages/produto.html?id=${produto.id}" class="product-image-wrapper">
+                        ${desconto > 0 ? `<span class="discount-badge">-${desconto}%</span>` : ''}
+                        <div class="product-image">
+                            <img src="${imagem}" alt="${produto.nome}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/300x300/4CAF50/FFFFFF?text=CicloPet';">
+                        </div>
+                    </a>
+                    <div class="product-content">
+                        <h3 class="product-name"><a href="pages/produto.html?id=${produto.id}">${produto.nome}</a></h3>
+                        <div class="product-rating">
+                            <div class="stars">${generateStars(rating)}</div>
+                            <span class="rating-count">(${reviewCount})</span>
+                        </div>
+                        <div class="product-pricing">
+                            <div class="price-wrapper">
+                                ${precoRiscado > preco ? `<span class="price-old">R$ ${formatPrice(precoRiscado)}</span>` : ''}
+                                <span class="price-current">R$ ${formatPrice(preco)}</span>
+                            </div>
+                            <span class="installment">ou 3x de R$ ${parcela}</span>
+                        </div>
+                        <button class="btn-add-cart" data-product-id="${produto.id}" onclick="adicionarAoCarrinho('${produto.id}')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        });
+        
+        // Insert HTML
+        container.innerHTML = html;
+        console.log('✅ Produtos renderizados com sucesso!');
+        
+        // Refresh AOS animations if available
+        if (typeof AOS !== 'undefined' && AOS.refresh) {
+            AOS.refresh();
+        }
+    }
+    
+    /**
+     * Add to cart function
+     */
+    async function adicionarAoCarrinho(productId) {
+        let produto = null;
+        
+        // Try to find in cached products
+        if (window.produtosSupabase && window.produtosSupabase.length > 0) {
+            produto = window.produtosSupabase.find(p => p.id == productId);
+        }
+        
+        // If not found, fetch from Supabase
+        if (!produto) {
+            try {
+                produto = await carregarProdutoPorIdStore(productId);
+            } catch (error) {
+                console.error('Erro ao buscar produto:', error);
+                alert('Erro ao adicionar produto ao carrinho');
+                return;
+            }
+        }
+        
+        if (!produto) {
+            console.error('Produto não encontrado:', productId);
+            alert('Produto não encontrado');
+            return;
+        }
+        
+        // Get product image
+        let imagem = produto.imagem || produto.imagem_principal || '';
+        if (!imagem && produto.imagens) {
+            let imagens = produto.imagens;
+            if (typeof imagens === 'string') {
+                try { imagens = JSON.parse(imagens); } catch(e) {}
+            }
+            if (Array.isArray(imagens) && imagens.length > 0) {
+                imagem = imagens[0];
+            }
+        }
+        if (!imagem) {
+            imagem = 'https://placehold.co/100x100/4CAF50/FFFFFF?text=Produto';
+        }
+        
+        const CART_KEY = 'ciclopet_cart';
+        let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        
+        console.log('🛒 Adicionando ao carrinho - ID:', productId);
+        console.log('📦 Carrinho atual:', cart);
+        
+        const existingIndex = cart.findIndex(item => item.id == productId);
+        
+        if (existingIndex > -1) {
+            cart[existingIndex].quantity += 1;
+        } else {
+            cart.push({
+                id: produto.id,
+                name: produto.nome,
+                price: parseFloat(produto.preco),
+                originalPrice: parseFloat(produto.preco_antigo) || null,
+                image: imagem,
+                quantity: 1
+            });
+        }
+        
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        
+        console.log('✅ Carrinho salvo:', cart);
+        console.log('💾 localStorage atualizado:', localStorage.getItem(CART_KEY));
+        
+        // Update cart badge
+        const badges = document.querySelectorAll('.cart-badge');
+        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        badges.forEach(badge => {
+            badge.textContent = totalCount;
+            badge.style.display = totalCount > 0 ? 'flex' : 'none';
+        });
+        
+        // Visual feedback on button
+        if (event && event.currentTarget) {
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Adicionado!</span>';
+            btn.style.background = '#2e7d32';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.background = '';
+            }, 1500);
+        }
+        
+        console.log('🛒 Produto adicionado:', produto.nome);
+    }
+    
+    // Make functions globally available
+    window.adicionarAoCarrinho = adicionarAoCarrinho;
+    window.renderProdutosDestaque = renderProdutosDestaque;
+    window.carregarProdutoPorIdStore = carregarProdutoPorIdStore;
+    
+    // ============================================
+    // STORE CONFIGURATION LOADER
+    // ============================================
+    
+    // Store config global
+    window.storeConfig = {
+        nome_loja: 'CicloPet',
+        slogan: 'Tudo para seu Pet com Amor',
+        cor_primaria: '#4CAF50',
+        cor_secundaria: '#2196F3',
+        cor_texto: '#333333',
+        cor_fundo: '#FFFFFF'
+    };
+    
+    /**
+     * Load store configuration from Supabase and apply to the page
+     * Tries loja_config table first (new), then configuracoes_loja (legacy)
+     */
+    async function loadAndApplyStoreConfig() {
+        console.log('⚙️ Loading store configuration...');
+        
+        try {
+            const client = getStoreSupabase();
+            
+            if (!client) {
+                console.warn('⚠️ Supabase not available for config, using localStorage');
+                loadConfigFromLocalStorage();
+                return;
+            }
+            
+            // Try new loja_config table first
+            let { data, error } = await client
+                .from('loja_config')
+                .select('*')
+                .limit(1)
+                .single();
+            
+            // If loja_config fails, try legacy configuracoes_loja table
+            if (error || !data) {
+                console.log('📋 Trying legacy config table...');
+                const legacy = await client
+                    .from('configuracoes_loja')
+                    .select('*')
+                    .limit(1)
+                    .single();
+                
+                if (!legacy.error && legacy.data) {
+                    data = legacy.data;
+                    error = null;
+                }
+            }
+            
+            if (error) {
+                console.warn('⚠️ Could not load config from Supabase:', error.message);
+                loadConfigFromLocalStorage();
+                return;
+            }
+            
+            if (data) {
+                // Normalize field names (loja_config uses different names)
+                const normalizedConfig = {
+                    nome_loja: data.nome_loja,
+                    slogan: data.descricao_loja || data.slogan,
+                    logo_url: data.logo_url,
+                    favicon_url: data.favicon_url,
+                    banner_principal_url: data.banner_principal_url,
+                    banner_altura: data.banner_altura,
+                    cor_primaria: data.cor_primaria,
+                    cor_secundaria: data.cor_secundaria,
+                    cor_destaque: data.cor_destaque,
+                    cor_texto: data.cor_texto || '#333333',
+                    cor_fundo: data.cor_fundo,
+                    email_contato: data.email_contato,
+                    telefone_contato: data.telefone_contato,
+                    endereco: data.endereco,
+                    facebook_url: data.facebook_url,
+                    instagram_url: data.instagram_url,
+                    whatsapp_url: data.whatsapp_url,
+                    twitter_url: data.twitter_url,
+                    youtube_url: data.youtube_url,
+                    texto_footer: data.texto_footer,
+                    descricao_meta: data.descricao_loja || data.descricao_meta || data.meta_description,
+                    palavras_chave_meta: data.palavras_chave_meta || data.meta_keywords
+                };
+                
+                window.storeConfig = normalizedConfig;
+                localStorage.setItem('loja_config', JSON.stringify(data));
+                localStorage.setItem('storeConfig', JSON.stringify(normalizedConfig));
+                applyStoreConfig(normalizedConfig);
+                console.log('✅ Store config loaded from Supabase');
+            }
+            
+        } catch (error) {
+            console.error('❌ Error loading store config:', error);
+            loadConfigFromLocalStorage();
+        }
+    }
+    
+    /**
+     * Load config from localStorage as fallback
+     */
+    function loadConfigFromLocalStorage() {
+        // Try new format first
+        let localConfig = localStorage.getItem('loja_config');
+        if (!localConfig) {
+            localConfig = localStorage.getItem('storeConfig');
+        }
+        
+        if (localConfig) {
+            try {
+                const data = JSON.parse(localConfig);
+                // Normalize if needed
+                const normalizedConfig = {
+                    nome_loja: data.nome_loja,
+                    slogan: data.descricao_loja || data.slogan,
+                    logo_url: data.logo_url,
+                    favicon_url: data.favicon_url,
+                    banner_principal_url: data.banner_principal_url,
+                    banner_altura: data.banner_altura,
+                    cor_primaria: data.cor_primaria,
+                    cor_secundaria: data.cor_secundaria,
+                    cor_destaque: data.cor_destaque,
+                    cor_texto: data.cor_texto || '#333333',
+                    cor_fundo: data.cor_fundo,
+                    email_contato: data.email_contato,
+                    telefone_contato: data.telefone_contato,
+                    endereco: data.endereco,
+                    facebook_url: data.facebook_url,
+                    instagram_url: data.instagram_url,
+                    whatsapp_url: data.whatsapp_url,
+                    twitter_url: data.twitter_url,
+                    youtube_url: data.youtube_url,
+                    texto_footer: data.texto_footer,
+                    descricao_meta: data.descricao_loja || data.descricao_meta,
+                    palavras_chave_meta: data.palavras_chave_meta
+                };
+                window.storeConfig = normalizedConfig;
+                applyStoreConfig(normalizedConfig);
+                console.log('✅ Store config loaded from localStorage');
+            } catch (e) {
+                console.error('❌ Error parsing localStorage config:', e);
+            }
+        }
+    }
+    
+    /**
+     * Apply store configuration to the page
+     */
+    function applyStoreConfig(config) {
+        if (!config) return;
+        
+        console.log('🎨 Applying store configuration...');
+        
+        // Set CSS variables for colors
+        const root = document.documentElement;
+        if (config.cor_primaria) {
+            root.style.setProperty('--color-primary', config.cor_primaria);
+            root.style.setProperty('--admin-primary', config.cor_primaria);
+            // Calculate darker shade
+            const darkerColor = adjustColorBrightness(config.cor_primaria, -20);
+            root.style.setProperty('--color-primary-dark', darkerColor);
+        }
+        if (config.cor_secundaria) {
+            root.style.setProperty('--color-secondary', config.cor_secundaria);
+        }
+        if (config.cor_destaque) {
+            root.style.setProperty('--color-accent', config.cor_destaque);
+            root.style.setProperty('--color-highlight', config.cor_destaque);
+        };
+        }
+        if (config.cor_texto) {
+            root.style.setProperty('--color-text', config.cor_texto);
+        }
+        if (config.cor_fundo) {
+            root.style.setProperty('--color-background', config.cor_fundo);
+            document.body.style.backgroundColor = config.cor_fundo;
+        }
+        
+        // Update page title
+        if (config.nome_loja) {
+            document.title = config.nome_loja + ' - Loja Virtual';
+            
+            // Update logo text
+            const logoTexts = document.querySelectorAll('.logo-text');
+            logoTexts.forEach(el => {
+                el.textContent = config.nome_loja;
+            });
+        }
+        
+        // Update meta description
+        if (config.descricao_meta || config.slogan) {
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', config.descricao_meta || config.slogan);
+        }
+        
+        // Update meta keywords
+        if (config.palavras_chave_meta) {
+            const metaKeywords = document.querySelector('meta[name="keywords"]');
+            if (metaKeywords) metaKeywords.setAttribute('content', config.palavras_chave_meta);
+        }
+        
+        // Update logo image if provided
+        if (config.logo_url) {
+            const logoIcons = document.querySelectorAll('.logo-icon');
+            logoIcons.forEach(el => {
+                // Replace emoji with image
+                el.innerHTML = `<img src="${config.logo_url}" alt="${config.nome_loja || 'Logo'}" style="width: 32px; height: 32px; object-fit: contain;">`;
+            });
+            
+            // Also update any .logo-img elements
+            const logoImgs = document.querySelectorAll('.logo-img');
+            logoImgs.forEach(img => {
+                img.src = config.logo_url;
+                img.alt = config.nome_loja || 'Logo';
+            });
+        }
+        
+        // Update favicon
+        if (config.favicon_url) {
+            let favicon = document.querySelector('link[rel="icon"]');
+            if (!favicon) {
+                favicon = document.createElement('link');
+                favicon.rel = 'icon';
+                document.head.appendChild(favicon);
+            }
+            favicon.href = config.favicon_url;
+        }
+        
+        // Update main banner if exists
+        if (config.banner_principal_url) {
+            const heroBanner = document.querySelector('.hero-banner img, .main-banner img, #heroBanner, .banner-principal img');
+            if (heroBanner) {
+                heroBanner.src = config.banner_principal_url;
+            }
+            
+            // Also check for background image banners
+            const bannerSection = document.querySelector('.hero-banner, .main-banner, .banner-principal');
+            if (bannerSection) {
+                bannerSection.style.backgroundImage = `url(${config.banner_principal_url})`;
+                if (config.banner_altura) {
+                    bannerSection.style.height = config.banner_altura + 'px';
+                }
+            }
+        }
+        
+        // Update footer text if exists
+        if (config.texto_footer) {
+            const footerText = document.querySelector('.footer-text, .footer-copyright, footer p');
+            if (footerText) {
+                // Replace {ano} with current year
+                const textoFormatado = config.texto_footer.replace('{ano}', new Date().getFullYear());
+                footerText.textContent = textoFormatado;
+            }
+        }
+        
+        // Update social links in footer
+        const socialLinks = {
+            facebook: config.facebook_url,
+            instagram: config.instagram_url,
+            whatsapp: config.whatsapp_url,
+            twitter: config.twitter_url,
+            youtube: config.youtube_url
+        };
+        
+        Object.entries(socialLinks).forEach(([network, url]) => {
+            if (url) {
+                const link = document.querySelector(`.social-${network}, .footer-social a[href*="${network}"], a.social-link.${network}`);
+                if (link) {
+                    link.href = url;
+                    link.style.display = 'inline-flex';
+                }
+            }
+        });
+        
+        // Update contact info in footer
+        if (config.email_contato) {
+            const emailEl = document.querySelector('.footer-email, .contact-email');
+            if (emailEl) emailEl.textContent = config.email_contato;
+        }
+        
+        if (config.telefone_contato) {
+            const phoneEl = document.querySelector('.footer-phone, .contact-phone');
+            if (phoneEl) phoneEl.textContent = config.telefone_contato;
+        }
+        
+        if (config.endereco) {
+            const addressEl = document.querySelector('.footer-address, .contact-address');
+            if (addressEl) addressEl.textContent = config.endereco;
+        }
+        
+        console.log('✅ Store configuration applied');
+    }
+    
+    /**
+     * Adjust color brightness
+     */
+    function adjustColorBrightness(hex, percent) {
+        // Remove # if present
+        hex = hex.replace('#', '');
+        
+        // Parse RGB
+        const r = parseInt(hex.substring(0, 2), 16);
+        const g = parseInt(hex.substring(2, 4), 16);
+        const b = parseInt(hex.substring(4, 6), 16);
+        
+        // Adjust brightness
+        const adjust = (color) => Math.max(0, Math.min(255, Math.round(color + (color * percent / 100))));
+        
+        const newR = adjust(r);
+        const newG = adjust(g);
+        const newB = adjust(b);
+        
+        // Convert back to hex
+        return '#' + [newR, newG, newB].map(c => c.toString(16).padStart(2, '0')).join('');
+    }
+    
+    // Export for external use
+    window.loadAndApplyStoreConfig = loadAndApplyStoreConfig;
+    window.applyStoreConfig = applyStoreConfig;
+    
+    // Debug function - run in console: testarSupabase()
+    window.testarSupabase = async function() {
+        console.log('🔍 === TESTE DE CONEXÃO SUPABASE ===');
+        console.log('URL:', SUPABASE_URL);
+        
+        // Test 1: Check if Supabase JS is loaded
+        if (typeof supabase === 'undefined') {
+            console.error('❌ ERRO: Supabase JS não foi carregado!');
+            return;
+        }
+        console.log('✅ Supabase JS carregado');
+        
+        // Test 2: Create client
+        const client = getStoreSupabase();
+        if (!client) {
+            console.error('❌ ERRO: Não foi possível criar o cliente Supabase');
+            return;
+        }
+        console.log('✅ Cliente Supabase criado');
+        
+        // Test 3: Query products
+        console.log('🔄 Buscando produtos...');
+        try {
+            const { data, error, status } = await client
+                .from('produtos')
+                .select('*')
+                .limit(10);
+            
+            console.log('📡 Status HTTP:', status);
+            
+            if (error) {
+                console.error('❌ ERRO na query:', error);
+                console.error('Código:', error.code);
+                console.error('Mensagem:', error.message);
+                console.error('Detalhes:', error.details);
+                console.error('Hint:', error.hint);
+                return;
+            }
+            
+            console.log('✅ Query executada com sucesso!');
+            console.log('📦 Quantidade de produtos:', data?.length || 0);
+            
+            if (data && data.length > 0) {
+                console.log('📋 Produtos encontrados:');
+                data.forEach((p, i) => {
+                    console.log(`  ${i+1}. [ID: ${p.id}] ${p.nome} - R$ ${p.preco}`);
+                });
+            } else {
+                console.log('⚠️ Nenhum produto encontrado na tabela.');
+                console.log('💡 Certifique-se de que:');
+                console.log('   1. Existem produtos cadastrados na tabela "produtos"');
+                console.log('   2. O RLS (Row Level Security) permite leitura pública');
+            }
+            
+            return data;
+        } catch (err) {
+            console.error('❌ Exceção:', err);
+        }
+    };
+    
+    /**
+     * Load categories from Supabase and render in navigation
+     */
+    async function carregarCategoriasDoSupabase() {
+        const client = getStoreSupabase();
+        
+        if (!client) {
+            console.error('❌ Supabase client não disponível para categorias');
+            return [];
+        }
+        
+        console.log('🔄 Buscando categorias do Supabase...');
+        
+        const { data, error } = await client
+            .from('categorias')
+            .select('*')
+            .order('nome', { ascending: true });
+        
+        if (error) {
+            console.error('❌ Erro ao buscar categorias:', error);
+            return [];
+        }
+        
+        console.log('✅ Categorias encontradas:', data?.length || 0);
+        return data || [];
+    }
+    
+    /**
+     * Get icon for category based on name or stored icon
+     * Returns object with type ('image' or 'emoji') and value
+     */
+    function getCategoryIcon(categoria) {
+        // If category has an icon stored, use it
+        if (categoria.icone && categoria.icone.trim() !== '') {
+            const icone = categoria.icone.trim();
+            // Check if it's an image URL
+            if (icone.startsWith('http://') || icone.startsWith('https://')) {
+                return { type: 'image', value: icone };
+            }
+            // Otherwise it's an emoji or text
+            return { type: 'emoji', value: icone };
+        }
+        
+        // Auto-assign icon based on category name
+        const nome = (categoria.nome || '').toLowerCase();
+        
+        if (nome.includes('cachorro') || nome.includes('cão') || nome.includes('cao') || nome.includes('dog')) {
+            return { type: 'emoji', value: '🐕' };
+        }
+        if (nome.includes('gato') || nome.includes('cat') || nome.includes('felino')) {
+            return { type: 'emoji', value: '🐈' };
+        }
+        if (nome.includes('ave') || nome.includes('pássaro') || nome.includes('passaro') || nome.includes('bird')) {
+            return { type: 'emoji', value: '🐦' };
+        }
+        if (nome.includes('peixe') || nome.includes('fish') || nome.includes('aquário') || nome.includes('aquario')) {
+            return { type: 'emoji', value: '🐠' };
+        }
+        if (nome.includes('roedor') || nome.includes('hamster') || nome.includes('coelho')) {
+            return { type: 'emoji', value: '🐹' };
+        }
+        if (nome.includes('réptil') || nome.includes('reptil') || nome.includes('tartaruga')) {
+            return { type: 'emoji', value: '🐢' };
+        }
+        if (nome.includes('ração') || nome.includes('racao') || nome.includes('aliment')) {
+            return { type: 'emoji', value: '🍖' };
+        }
+        if (nome.includes('brinquedo') || nome.includes('toy')) {
+            return { type: 'emoji', value: '🎾' };
+        }
+        if (nome.includes('higiene') || nome.includes('banho') || nome.includes('shampoo')) {
+            return { type: 'emoji', value: '🧴' };
+        }
+        if (nome.includes('acessório') || nome.includes('acessorio') || nome.includes('coleira')) {
+            return { type: 'emoji', value: '🎀' };
+        }
+        if (nome.includes('cama') || nome.includes('casinha') || nome.includes('casa')) {
+            return { type: 'emoji', value: '🏠' };
+        }
+        if (nome.includes('saúde') || nome.includes('saude') || nome.includes('medicamento') || nome.includes('remédio')) {
+            return { type: 'emoji', value: '💊' };
+        }
+        
+        // Default icon
+        return { type: 'emoji', value: '🐾' };
+    }
+    
+    /**
+     * Render category icon HTML based on type
+     */
+    function renderCategoryIconHTML(iconData) {
+        if (iconData.type === 'image') {
+            return `<img src="${iconData.value}" alt="Ícone" class="category-icon-img" style="width: 24px; height: 24px; object-fit: contain; border-radius: 4px;">`;
+        }
+        return iconData.value;
+    }
+    
+    /**
+     * Render categories in navigation menus
+     */
+    async function renderCategorias() {
+        const categoriesList = document.getElementById('categoriesList');
+        const mobileNavList = document.getElementById('mobileNavList');
+        
+        try {
+            const categorias = await carregarCategoriasDoSupabase();
+            
+            if (!categorias || categorias.length === 0) {
+                console.log('ℹ️ Nenhuma categoria cadastrada');
+                // Show empty state message
+                if (categoriesList) {
+                    categoriesList.innerHTML = '<li class="no-categories"><span style="color: #999; font-size: 14px;">Nenhuma categoria cadastrada</span></li>';
+                }
+                return;
+            }
+            
+            // Render desktop categories
+            if (categoriesList) {
+                let desktopHTML = '';
+                categorias.forEach(cat => {
+                    const iconData = getCategoryIcon(cat);
+                    const iconHTML = renderCategoryIconHTML(iconData);
+                    // Use slug for filtering (matches produto.categoria field)
+                    const categorySlug = cat.slug || cat.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+                    desktopHTML += `
+                        <li><a href="pages/categoria.html?cat=${categorySlug}" class="category-link" data-category-id="${cat.id}" data-category-slug="${categorySlug}">
+                            <span class="category-icon">${iconHTML}</span>
+                            <span>${cat.nome}</span>
+                        </a></li>
+                    `;
+                });
+                categoriesList.innerHTML = desktopHTML;
+                console.log('✅ Categorias desktop renderizadas:', categorias.length);
+            }
+            
+            // Render mobile categories (before divider)
+            if (mobileNavList) {
+                // First, remove any previously added dynamic categories
+                const existingCats = mobileNavList.querySelectorAll('.dynamic-category');
+                existingCats.forEach(el => el.remove());
+                
+                const divider = mobileNavList.querySelector('.mobile-nav-divider');
+                
+                categorias.forEach(cat => {
+                    const iconData = getCategoryIcon(cat);
+                    const iconHTML = renderCategoryIconHTML(iconData);
+                    // Use slug for filtering (matches produto.categoria field)
+                    const categorySlug = cat.slug || cat.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+                    const li = document.createElement('li');
+                    li.className = 'dynamic-category';
+                    li.innerHTML = `
+                        <a href="pages/categoria.html?cat=${categorySlug}" class="mobile-nav-link" data-category-id="${cat.id}" data-category-slug="${categorySlug}">
+                            <span class="category-icon">${iconHTML}</span>
+                            <span>${cat.nome}</span>
+                        </a>
+                    `;
+                    
+                    if (divider) {
+                        divider.parentNode.insertBefore(li, divider);
+                    } else {
+                        mobileNavList.appendChild(li);
+                    }
+                });
+                console.log('✅ Categorias mobile renderizadas:', categorias.length);
+            }
+            
+            console.log('✅ Categorias renderizadas com sucesso!');
+            
+        } catch (error) {
+            console.error('❌ Erro ao carregar categorias:', error);
+        }
+    }
+    
+    // Make function globally available
+    window.renderCategorias = renderCategorias;
+    window.getCategoryIcon = getCategoryIcon;
+    window.renderCategoryIconHTML = renderCategoryIconHTML;
+    
+    // Function to update cart badge from localStorage
+    function updateCartBadgeOnLoad() {
+        try {
+            const CART_KEY = 'ciclopet_cart';
+            const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+            const totalCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            
+            const badges = document.querySelectorAll('.cart-badge');
+            badges.forEach(badge => {
+                badge.textContent = totalCount;
+                badge.style.display = totalCount > 0 ? 'flex' : 'none';
+            });
+            
+            console.log('🛒 Badge do carrinho atualizado:', totalCount, 'itens');
+        } catch (e) {
+            console.error('Erro ao atualizar badge do carrinho:', e);
+        }
+    }
+    
+    // Execute on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('📦 Inicializando loja CicloPet...');
+        console.log('🔍 Supabase disponível:', typeof supabase !== 'undefined');
+        console.log('🔍 supabase.createClient:', typeof supabase !== 'undefined' && typeof supabase.createClient);
+        
+        // Update cart badge immediately
+        updateCartBadgeOnLoad();
+        
+        // Wait for Supabase to be fully loaded
+        setTimeout(function() {
+            console.log('🚀 Iniciando carregamento de produtos, categorias e configurações...');
+            
+            // Load store configuration first (applies colors, logo, etc.)
+            loadAndApplyStoreConfig();
+            
+            // Then load products and categories
+            renderProdutosDestaque();
+            renderCategorias();
+            checkUserAuth(); // Verificar autenticação
+        }, 500);
+    });
+    
+    // Also try on window load as backup
+    window.addEventListener('load', function() {
+        const container = document.getElementById('productsGrid');
+        if (container && container.querySelector('.products-loading')) {
+            console.log('⚠️ Products still loading after window.load, trying again...');
+            setTimeout(renderProdutosDestaque, 1000);
+        }
+        
+        // Also retry categories if empty
+        const categoriesList = document.getElementById('categoriesList');
+        if (categoriesList && categoriesList.children.length === 0) {
+            console.log('⚠️ Categories still empty after window.load, trying again...');
+            setTimeout(renderCategorias, 1000);
+        }
+    });
+    
+    /**
+     * Check user authentication and update header
+     */
+    async function checkUserAuth() {
+        const client = getStoreSupabase();
+        const authActions = document.getElementById('userAuthActions');
+        const loggedArea = document.getElementById('userLoggedArea');
+        const userName = document.getElementById('userName');
+        
+        if (!client || !authActions || !loggedArea) return;
+        
+        try {
+            const { data: { session } } = await client.auth.getSession();
+            
+            if (session && session.user) {
+                // User is logged in
+                authActions.style.display = 'none';
+                loggedArea.style.display = 'flex';
+                
+                // Get user name
+                let nome = session.user.user_metadata?.nome || 
+                           session.user.email?.split('@')[0] || 
+                           'Minha Conta';
+                
+                // Shorten name if too long
+                if (nome.length > 15) {
+                    nome = nome.split(' ')[0];
+                }
+                
+                if (userName) {
+                    userName.textContent = nome;
+                }
+                
+                console.log('👤 Usuário logado:', session.user.email);
+                
+                // Add logout functionality
+                const userMenuBtn = document.getElementById('userMenuBtn');
+                if (userMenuBtn) {
+                    userMenuBtn.addEventListener('click', function() {
+                        showUserMenu(session.user);
+                    });
+                }
+            } else {
+                // User is not logged in
+                authActions.style.display = 'flex';
+                loggedArea.style.display = 'none';
+                console.log('👤 Usuário não logado');
+            }
+        } catch (error) {
+            console.error('❌ Erro ao verificar autenticação:', error);
+        }
+    }
+    
+    /**
+     * Show user menu dropdown
+     */
+    function showUserMenu(user) {
+        // Check if menu already exists
+        let existingMenu = document.querySelector('.user-dropdown-menu');
+        if (existingMenu) {
+            existingMenu.remove();
+            return;
+        }
+        
+        const menu = document.createElement('div');
+        menu.className = 'user-dropdown-menu';
+        menu.innerHTML = `
+            <div class="user-menu-header">
+                <span class="user-email">${user.email}</span>
+            </div>
+            <ul class="user-menu-list">
+                <li><a href="pages/minha-conta.html"><i class="user-menu-icon">👤</i> Minha Conta</a></li>
+                <li><a href="pages/meus-pedidos.html"><i class="user-menu-icon">📦</i> Meus Pedidos</a></li>
+                <li><a href="pages/favoritos.html"><i class="user-menu-icon">❤️</i> Favoritos</a></li>
+                <li class="menu-divider"></li>
+                <li><a href="#" id="logoutBtn" class="logout-link"><i class="user-menu-icon">🚪</i> Sair</a></li>
+            </ul>
+        `;
+        
+        // Style the menu
+        menu.style.cssText = `
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            min-width: 220px;
+            z-index: 1000;
+            overflow: hidden;
+            animation: fadeIn 0.2s ease;
+        `;
+        
+        // Add styles for menu items
+        const style = document.createElement('style');
+        style.textContent = `
+            .user-dropdown-menu .user-menu-header {
+                padding: 16px;
+                background: #f5f5f5;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            .user-dropdown-menu .user-email {
+                font-size: 13px;
+                color: #666;
+                word-break: break-all;
+            }
+            .user-dropdown-menu .user-menu-list {
+                list-style: none;
+                padding: 8px 0;
+                margin: 0;
+            }
+            .user-dropdown-menu .user-menu-list li a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 16px;
+                color: #333;
+                text-decoration: none;
+                transition: background 0.2s;
+            }
+            .user-dropdown-menu .user-menu-list li a:hover {
+                background: #f5f5f5;
+            }
+            .user-dropdown-menu .menu-divider {
+                height: 1px;
+                background: #e0e0e0;
+                margin: 8px 0;
+            }
+            .user-dropdown-menu .logout-link {
+                color: #e53935 !important;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Position relative to button
+        const userLoggedArea = document.getElementById('userLoggedArea');
+        if (userLoggedArea) {
+            userLoggedArea.style.position = 'relative';
+            userLoggedArea.appendChild(menu);
+        }
+        
+        // Logout functionality
+        setTimeout(() => {
+            document.getElementById('logoutBtn')?.addEventListener('click', async function(e) {
+                e.preventDefault();
+                const client = getStoreSupabase();
+                if (client) {
+                    await client.auth.signOut();
+                    localStorage.removeItem('ciclopet_user');
+                    window.location.reload();
+                }
+            });
+        }, 100);
+        
+        // Close menu when clicking outside
+        setTimeout(() => {
+            document.addEventListener('click', function closeMenu(e) {
+                if (!menu.contains(e.target) && !document.getElementById('userMenuBtn')?.contains(e.target)) {
+                    menu.remove();
+                    document.removeEventListener('click', closeMenu);
+                }
+            });
+        }, 100);
+    }
+    
+    // Make auth functions available
+    window.checkUserAuth = checkUserAuth;
+    </script>
+</body>
+</html>

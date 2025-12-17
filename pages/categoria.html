@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ração para Cães - CicloPet</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/categoria.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Header - Same structure as index.html -->
+    <header class="header" id="mainHeader">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-main">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <a href="../index.html">
+                            <span class="logo-icon">🐾</span>
+                            <span class="logo-text">CicloPet</span>
+                        </a>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <input 
+                            type="search" 
+                            class="search-input" 
+                            placeholder="Buscar produtos, marcas ou categorias..."
+                            aria-label="Buscar produtos"
+                            id="searchInput"
+                        >
+                        <button class="search-btn" aria-label="Buscar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Header Actions -->
+                    <div class="header-actions">
+                        <button class="header-action-btn" aria-label="Minha Conta" id="userBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="action-text">Conta</span>
+                        </button>
+                        <button class="header-action-btn cart-btn" aria-label="Carrinho" id="cartBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span class="cart-badge" id="cartBadge">0</span>
+                            <span class="action-text">Carrinho</span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Navigation -->
+        <div class="header-bottom">
+            <div class="container">
+                <nav class="categories-nav" id="categoriesNav">
+                    <ul class="categories-list" id="categoriesList">
+                        <!-- Categorias serão carregadas dinamicamente do Supabase -->
+                    </ul>
+                </nav>
+
+                <!-- Mobile Navigation -->
+                <nav class="mobile-nav" id="mobileNav">
+                    <div class="mobile-nav-header">
+                        <h3>Menu</h3>
+                        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fechar menu">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <ul class="mobile-nav-list" id="mobileNavList">
+                        <!-- Categorias serão carregadas dinamicamente do Supabase -->
+                        <li class="mobile-nav-divider"></li>
+                        <li><a href="../index.html#sobre" class="mobile-nav-link">Sobre Nós</a></li>
+                        <li><a href="../index.html#contato" class="mobile-nav-link">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="category-page" id="main-content">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span class="separator">›</span>
+                <a href="#">Cães</a>
+                <span class="separator">›</span>
+                <span class="current">Ração</span>
+            </nav>
+
+            <!-- Category Header -->
+            <div class="category-header">
+                <h1 class="category-title">Ração para Cães</h1>
+                <p class="category-description">
+                    Encontre a melhor alimentação para seu melhor amigo. Rações premium, super premium e naturais das melhores marcas.
+                </p>
+            </div>
+
+            <!-- Filter Toggle Mobile -->
+            <button class="filter-toggle-mobile" id="filterToggle">
+                <span class="filter-icon">⚙️</span>
+                Filtrar
+                <span class="filter-count-mobile" id="activeFiltersCount">0</span>
+            </button>
+
+            <!-- Results Counter Mobile -->
+            <div class="results-counter-mobile">
+                <span id="resultsCountMobile">48 produtos encontrados</span>
+            </div>
+
+            <div class="category-content">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <div class="filters-overlay" id="filtersOverlay"></div>
+                    <div class="filters-container">
+                        <!-- Filters Header -->
+                        <div class="filters-header">
+                            <h2 class="filters-title">Filtros</h2>
+                            <button class="filters-close" id="filtersClose">✕</button>
+                        </div>
+
+                        <!-- Results Counter -->
+                        <div class="results-counter">
+                            <span class="results-number" id="resultsCount">48</span>
+                            <span class="results-text">produtos encontrados</span>
+                        </div>
+
+                        <!-- Active Filters Tags -->
+                        <div class="active-filters" id="activeFilters">
+                            <!-- Tags de filtros ativos aparecerão aqui -->
+                        </div>
+
+                        <!-- Filter: Price Range -->
+                        <div class="filter-section">
+                            <button class="filter-header" data-filter="price">
+                                <span class="filter-name">💰 Faixa de Preço</span>
+                                <span class="filter-arrow">▼</span>
+                            </button>
+                            <div class="filter-content" id="filter-price">
+                                <div class="price-range-container">
+                                    <div class="price-inputs">
+                                        <div class="price-input-group">
+                                            <label>Mín</label>
+                                            <input type="number" id="priceMin" value="0" min="0" max="500">
+                                        </div>
+                                        <span class="price-separator">até</span>
+                                        <div class="price-input-group">
+                                            <label>Máx</label>
+                                            <input type="number" id="priceMax" value="500" min="0" max="500">
+                                        </div>
+                                    </div>
+                                    <div class="price-slider-container">
+                                        <div class="price-slider-track" id="priceTrack"></div>
+                                        <input type="range" id="priceSliderMin" class="price-slider" min="0" max="500" value="0" step="10">
+                                        <input type="range" id="priceSliderMax" class="price-slider" min="0" max="500" value="500" step="10">
+                                    </div>
+                                    <div class="price-labels">
+                                        <span>R$ 0</span>
+                                        <span>R$ 500+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter: Brands -->
+                        <div class="filter-section">
+                            <button class="filter-header" data-filter="brands">
+                                <span class="filter-name">🏷️ Marca</span>
+                                <span class="filter-arrow">▼</span>
+                            </button>
+                            <div class="filter-content" id="filter-brands">
+                                <div class="filter-search">
+                                    <input type="text" placeholder="Buscar marca..." class="filter-search-input" id="brandSearch">
+                                </div>
+                                <div class="checkbox-list" id="brandsList">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="royal-canin">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Royal Canin</span>
+                                        <span class="checkbox-count">(24)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="premier">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Premier</span>
+                                        <span class="checkbox-count">(18)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="golden">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Golden</span>
+                                        <span class="checkbox-count">(15)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="hills">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Hill's Science Diet</span>
+                                        <span class="checkbox-count">(12)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="pedigree">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Pedigree</span>
+                                        <span class="checkbox-count">(10)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="purina">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Purina Pro Plan</span>
+                                        <span class="checkbox-count">(9)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="gran-plus">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Gran Plus</span>
+                                        <span class="checkbox-count">(8)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="brand" value="naturalis">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Naturalis</span>
+                                        <span class="checkbox-count">(6)</span>
+                                    </label>
+                                </div>
+                                <button class="show-more-btn" id="showMoreBrands">
+                                    Ver mais marcas
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filter: Rating -->
+                        <div class="filter-section">
+                            <button class="filter-header" data-filter="rating">
+                                <span class="filter-name">⭐ Avaliação</span>
+                                <span class="filter-arrow">▼</span>
+                            </button>
+                            <div class="filter-content" id="filter-rating">
+                                <div class="rating-list">
+                                    <label class="rating-item">
+                                        <input type="radio" name="rating" value="5">
+                                        <span class="radio-custom"></span>
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-text">5 estrelas</span>
+                                        <span class="rating-count">(12)</span>
+                                    </label>
+                                    <label class="rating-item">
+                                        <input type="radio" name="rating" value="4">
+                                        <span class="radio-custom"></span>
+                                        <span class="stars">★★★★☆</span>
+                                        <span class="rating-text">4+ estrelas</span>
+                                        <span class="rating-count">(28)</span>
+                                    </label>
+                                    <label class="rating-item">
+                                        <input type="radio" name="rating" value="3">
+                                        <span class="radio-custom"></span>
+                                        <span class="stars">★★★☆☆</span>
+                                        <span class="rating-text">3+ estrelas</span>
+                                        <span class="rating-count">(35)</span>
+                                    </label>
+                                    <label class="rating-item">
+                                        <input type="radio" name="rating" value="2">
+                                        <span class="radio-custom"></span>
+                                        <span class="stars">★★☆☆☆</span>
+                                        <span class="rating-text">2+ estrelas</span>
+                                        <span class="rating-count">(42)</span>
+                                    </label>
+                                    <label class="rating-item">
+                                        <input type="radio" name="rating" value="1">
+                                        <span class="radio-custom"></span>
+                                        <span class="stars">★☆☆☆☆</span>
+                                        <span class="rating-text">1+ estrela</span>
+                                        <span class="rating-count">(48)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter: Animal Type -->
+                        <div class="filter-section">
+                            <button class="filter-header" data-filter="animal">
+                                <span class="filter-name">🐾 Tipo de Animal</span>
+                                <span class="filter-arrow">▼</span>
+                            </button>
+                            <div class="filter-content" id="filter-animal">
+                                <div class="animal-grid">
+                                    <label class="animal-item">
+                                        <input type="checkbox" name="animal" value="dog">
+                                        <span class="animal-icon">🐕</span>
+                                        <span class="animal-name">Cães</span>
+                                    </label>
+                                    <label class="animal-item">
+                                        <input type="checkbox" name="animal" value="cat">
+                                        <span class="animal-icon">🐈</span>
+                                        <span class="animal-name">Gatos</span>
+                                    </label>
+                                    <label class="animal-item">
+                                        <input type="checkbox" name="animal" value="bird">
+                                        <span class="animal-icon">🐦</span>
+                                        <span class="animal-name">Aves</span>
+                                    </label>
+                                    <label class="animal-item">
+                                        <input type="checkbox" name="animal" value="fish">
+                                        <span class="animal-icon">🐠</span>
+                                        <span class="animal-name">Peixes</span>
+                                    </label>
+                                    <label class="animal-item">
+                                        <input type="checkbox" name="animal" value="rodent">
+                                        <span class="animal-icon">🐹</span>
+                                        <span class="animal-name">Roedores</span>
+                                    </label>
+                                    <label class="animal-item">
+                                        <input type="checkbox" name="animal" value="reptile">
+                                        <span class="animal-icon">🦎</span>
+                                        <span class="animal-name">Répteis</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter: Size -->
+                        <div class="filter-section">
+                            <button class="filter-header" data-filter="size">
+                                <span class="filter-name">📏 Porte do Cão</span>
+                                <span class="filter-arrow">▼</span>
+                            </button>
+                            <div class="filter-content collapsed" id="filter-size">
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="size" value="mini">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Mini (até 5kg)</span>
+                                        <span class="checkbox-count">(14)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="size" value="small">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Pequeno (5-10kg)</span>
+                                        <span class="checkbox-count">(18)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="size" value="medium">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Médio (10-25kg)</span>
+                                        <span class="checkbox-count">(22)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="size" value="large">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Grande (25-45kg)</span>
+                                        <span class="checkbox-count">(16)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="size" value="giant">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Gigante (+45kg)</span>
+                                        <span class="checkbox-count">(8)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter: Age -->
+                        <div class="filter-section">
+                            <button class="filter-header" data-filter="age">
+                                <span class="filter-name">🎂 Idade</span>
+                                <span class="filter-arrow">▼</span>
+                            </button>
+                            <div class="filter-content collapsed" id="filter-age">
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="age" value="puppy">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Filhote</span>
+                                        <span class="checkbox-count">(20)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="age" value="adult">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Adulto</span>
+                                        <span class="checkbox-count">(35)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="age" value="senior">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-label">Sênior</span>
+                                        <span class="checkbox-count">(12)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clear Filters Button -->
+                        <div class="filters-actions">
+                            <button class="clear-filters-btn" id="clearFilters">
+                                🗑️ Limpar Filtros
+                            </button>
+                            <button class="apply-filters-btn" id="applyFilters">
+                                Aplicar Filtros
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <section class="products-section">
+                    <!-- Sort Bar -->
+                    <div class="sort-bar">
+                        <div class="sort-options">
+                            <label>Ordenar por:</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="relevance">Mais Relevantes</option>
+                                <option value="price-asc">Menor Preço</option>
+                                <option value="price-desc">Maior Preço</option>
+                                <option value="rating">Melhor Avaliados</option>
+                                <option value="newest">Mais Recentes</option>
+                                <option value="bestseller">Mais Vendidos</option>
+                            </select>
+                        </div>
+                        <div class="view-options">
+                            <button class="view-btn active" data-view="grid" title="Grade">
+                                <span class="view-icon">▦</span>
+                            </button>
+                            <button class="view-btn" data-view="list" title="Lista">
+                                <span class="view-icon">☰</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Product Card 1 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-sale">-20%</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=300&h=300&fit=crop" 
+                                     alt="Ração Royal Canin" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Royal Canin</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Royal Canin Medium Adult 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(127)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-old">R$ 289,90</span>
+                                    <span class="price-current">R$ 231,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 2 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-bestseller">Mais Vendido</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=300&h=300&fit=crop" 
+                                     alt="Ração Premier" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Premier</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Premier Fórmula Cães Adultos 12kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(89)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 189,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 3 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-new">Novo</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=300&h=300&fit=crop" 
+                                     alt="Ração Golden" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Golden</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Golden Especial Cães Adultos Frango 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-count">(56)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 156,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 4 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-sale">-15%</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=300&h=300&fit=crop" 
+                                     alt="Ração Hill's" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Hill's Science Diet</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Hill's Science Diet Cães Adultos 12kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(203)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-old">R$ 329,90</span>
+                                    <span class="price-current">R$ 279,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 5 -->
+                        <article class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=300&h=300&fit=crop" 
+                                     alt="Ração Pedigree" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Pedigree</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Pedigree Nutrição Essencial Cães Adultos 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-count">(78)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 109,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 6 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-sale">-25%</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=300&h=300&fit=crop" 
+                                     alt="Ração Purina" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Purina Pro Plan</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Purina Pro Plan Cães Adultos Frango 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(156)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-old">R$ 299,90</span>
+                                    <span class="price-current">R$ 224,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 7 -->
+                        <article class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=300&h=300&fit=crop" 
+                                     alt="Ração Gran Plus" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Gran Plus</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Gran Plus Choice Cães Adultos 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-count">(42)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 134,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 8 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-organic">Natural</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=300&h=300&fit=crop" 
+                                     alt="Ração Naturalis" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Naturalis</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Naturalis Cães Adultos Frango e Peru 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(67)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 169,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 9 -->
+                        <article class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=300&h=300&fit=crop" 
+                                     alt="Ração Royal Canin Filhote" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Royal Canin</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Royal Canin Maxi Puppy Filhotes 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(94)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 312,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 10 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-sale">-10%</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=300&h=300&fit=crop" 
+                                     alt="Ração Premier Filhote" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Premier</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Premier Seleção Natural Cães Filhotes 12kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-count">(51)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-old">R$ 219,90</span>
+                                    <span class="price-current">R$ 197,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 11 -->
+                        <article class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=300&h=300&fit=crop" 
+                                     alt="Ração Golden Sênior" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Golden</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Golden Fórmula Cães Sênior 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-count">(38)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 178,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+
+                        <!-- Product Card 12 -->
+                        <article class="product-card">
+                            <div class="product-badges">
+                                <span class="badge badge-bestseller">Mais Vendido</span>
+                            </div>
+                            <button class="wishlist-btn" title="Adicionar aos favoritos">❤</button>
+                            <a href="produto.html" class="product-image-link">
+                                <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=300&h=300&fit=crop" 
+                                     alt="Ração Pedigree Filhote" class="product-image">
+                            </a>
+                            <div class="product-info">
+                                <span class="product-brand">Pedigree</span>
+                                <h3 class="product-name">
+                                    <a href="produto.html">Ração Pedigree Vital Pro Cães Filhotes 15kg</a>
+                                </h3>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(112)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="price-current">R$ 119,90</span>
+                                </div>
+                                <button class="add-to-cart-btn">Adicionar ao Carrinho</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="pagination">
+                        <button class="pagination-btn prev" disabled>
+                            ← Anterior
+                        </button>
+                        <div class="pagination-numbers">
+                            <button class="pagination-number active">1</button>
+                            <button class="pagination-number">2</button>
+                            <button class="pagination-number">3</button>
+                            <span class="pagination-dots">...</span>
+                            <button class="pagination-number">8</button>
+                        </div>
+                        <button class="pagination-btn next">
+                            Próxima →
+                        </button>
+                    </nav>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>🐾 CicloPet</h4>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Rastrear Pedido</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📸</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CicloPet. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/categoria.js"></script>
+    
+    <!-- Load category products directly from Supabase -->
+    <script>
+    // Use global Supabase client from supabase-config.js
+    function getCategoryPageSupabase() {
+        if (typeof getSupabaseClient === 'function') {
+            return getSupabaseClient();
+        }
+        console.error('❌ supabase-config.js not loaded');
+        return null;
+    }
+    
+    // Fetch products from Supabase
+    async function fetchCategoryProducts(categoriaId) {
+        const client = getCategoryPageSupabase();
+        
+        if (!client) {
+            throw new Error('Supabase não disponível');
+        }
+        
+        console.log('🔄 Fetching products from Supabase, category:', categoriaId || 'all');
+        
+        try {
+            // Fetch all products (filter ativo locally for flexibility)
+            const { data, error } = await client
+                .from('produtos')
+                .select('*')
+                .order('created_at', { ascending: false });
+            
+            if (error) {
+                console.error('❌ Supabase error:', error);
+                throw error;
+            }
+            
+            console.log('📦 Total products from Supabase:', data?.length || 0);
+            
+            // Filter only active products
+            let filteredData = (data || []).filter(p => p.ativo !== false);
+            console.log('📦 Active products:', filteredData.length);
+            
+            if (filteredData.length > 0) {
+                console.log('📦 First product sample:', {
+                    id: filteredData[0].id,
+                    nome: filteredData[0].nome,
+                    categoria: filteredData[0].categoria,
+                    categoria_id: filteredData[0].categoria_id,
+                    ativo: filteredData[0].ativo
+                });
+            }
+            
+            // Filter by category locally if specified
+            if (categoriaId && filteredData.length > 0) {
+                const catLower = categoriaId.toLowerCase().trim();
+                console.log('🔍 Filtering by category:', catLower);
+                
+                filteredData = filteredData.filter(p => {
+                    // Match by categoria text field (e.g., "cachorros", "gatos")
+                    const prodCat = (p.categoria || '').toLowerCase().trim();
+                    const catMatch = prodCat === catLower;
+                    
+                    // Or match by categoria_id
+                    const prodCatId = (p.categoria_id || '').toLowerCase().trim();
+                    const catIdMatch = prodCatId === catLower;
+                    
+                    // Or match by subcategoria
+                    const prodSubCat = (p.subcategoria || '').toLowerCase().trim();
+                    const subCatMatch = prodSubCat === catLower;
+                    
+                    // Log matching attempts for debug
+                    if (catMatch || catIdMatch || subCatMatch) {
+                        console.log(`✅ Match: ${p.nome} | cat: ${prodCat} | catId: ${prodCatId} | subcat: ${prodSubCat}`);
+                    }
+                    
+                    return catMatch || catIdMatch || subCatMatch;
+                });
+            }
+            
+            console.log('✅ Products after filter:', filteredData.length);
+            return filteredData;
+        } catch (err) {
+            console.error('❌ Query error:', err);
+            throw err;
+        }
+    }
+    
+    // Get product image (handle JSONB)
+    function getProductImage(produto) {
+        // Try imagem_principal first
+        if (produto.imagem_principal && typeof produto.imagem_principal === 'string') {
+            return produto.imagem_principal;
+        }
+        // Try imagem field (legacy)
+        if (produto.imagem && typeof produto.imagem === 'string') {
+            return produto.imagem;
+        }
+        // Try imagens array (JSONB)
+        if (produto.imagens) {
+            let imagens = produto.imagens;
+            if (typeof imagens === 'string') {
+                try { imagens = JSON.parse(imagens); } catch(e) {}
+            }
+            if (Array.isArray(imagens) && imagens.length > 0) {
+                return imagens[0];
+            }
+        }
+        return 'https://placehold.co/300x300/4CAF50/FFFFFF?text=CicloPet';
+    }
+    
+    // Store products globally for cart
+    window.categoryProducts = [];
+    
+    (async function() {
+        // Get category from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoriaId = urlParams.get('cat') || urlParams.get('categoria');
+        
+        console.log('🔄 Loading category:', categoriaId || 'all');
+        
+        // Find products grid
+        const productsGrid = document.querySelector('.products-grid');
+        if (!productsGrid) {
+            console.warn('⚠️ Products grid not found');
+            return;
+        }
+        
+        // Show loading state
+        productsGrid.innerHTML = `
+            <div class="products-loading" style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                <div style="width: 40px; height: 40px; border: 3px solid #e0e0e0; border-top-color: #4CAF50; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div>
+                <p style="color: #666;">Carregando produtos...</p>
+            </div>
+            <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+        `;
+        
+        // Wait for Supabase to be available
+        await new Promise(resolve => setTimeout(resolve, 200));
+        
+        let produtos = [];
+        
+        try {
+            produtos = await fetchCategoryProducts(categoriaId);
+            window.categoryProducts = produtos;
+        } catch (error) {
+            console.error('❌ Error loading products:', error);
+            productsGrid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" style="margin-bottom: 16px;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p style="color: #333; font-size: 16px; margin-bottom: 16px;">Erro ao carregar produtos. Tente novamente.</p>
+                    <button onclick="location.reload()" style="background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        Tentar Novamente
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        // Update results count
+        const resultsCount = document.getElementById('resultsCount');
+        if (resultsCount) resultsCount.textContent = `${produtos.length} produtos`;
+        
+        // Render products
+        if (!produtos || produtos.length === 0) {
+            productsGrid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="1.5" style="margin-bottom: 16px;">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    <p style="color: #666; font-size: 18px; margin-bottom: 8px;">Nenhum produto encontrado</p>
+                    <p style="color: #999; font-size: 14px;">Tente outra categoria ou volte em breve.</p>
+                    <a href="../index.html" style="display: inline-block; margin-top: 20px; background: #4CAF50; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                        Voltar à Loja
+                    </a>
+                </div>
+            `;
+            return;
+        }
+        
+        // Helper functions
+        function calcDesconto(preco, precoAntigo) {
+            if (!precoAntigo || precoAntigo <= preco) return 0;
+            return Math.round(((precoAntigo - preco) / precoAntigo) * 100);
+        }
+        
+        function formatPrice(value) {
+            return parseFloat(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
+        // Generate HTML
+        productsGrid.innerHTML = produtos.map(produto => {
+            const imagem = getProductImage(produto);
+            const preco = parseFloat(produto.preco) || 0;
+            const precoAntigo = parseFloat(produto.preco_antigo) || 0;
+            const desconto = calcDesconto(preco, precoAntigo);
+            const rating = produto.avaliacoes || 5;
+            
+            return `
+                <article class="product-card" data-produto-id="${produto.id}">
+                    <a href="produto.html?id=${produto.id}" class="product-link">
+                        ${desconto > 0 ? `<span class="discount-badge">-${desconto}%</span>` : ''}
+                        <div class="product-image">
+                            <img src="${imagem}" alt="${produto.nome}" loading="lazy" onerror="this.src='https://placehold.co/300x300/e0e0e0/666?text=Imagem'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${produto.nome}</h3>
+                            <div class="product-rating">
+                                ${'★'.repeat(Math.floor(rating))}${'☆'.repeat(5 - Math.floor(rating))}
+                                <span>(${produto.num_avaliacoes || 0})</span>
+                            </div>
+                            <div class="product-price">
+                                ${precoAntigo > preco ? `<span class="price-old">R$ ${formatPrice(precoAntigo)}</span>` : ''}
+                                <span class="price-current">R$ ${formatPrice(preco)}</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="btn-add-cart" onclick="adicionarAoCarrinhoCategoria('${produto.id}', event)">
+                        🛒 Adicionar
+                    </button>
+                </article>
+            `;
+        }).join('');
+        
+        console.log('✅ Products rendered:', produtos.length);
+    })();
+    
+    // Add to cart function for category page
+    async function adicionarAoCarrinhoCategoria(productId, event) {
+        if (event) event.preventDefault();
+        
+        let produto = window.categoryProducts?.find(p => p.id == productId);
+        
+        if (!produto) {
+            const client = getCategoryPageSupabase();
+            if (client) {
+                try {
+                    const { data } = await client.from('produtos').select('*').eq('id', productId).single();
+                    produto = data;
+                } catch (error) {
+                    console.error('Error fetching product:', error);
+                }
+            }
+        }
+        
+        if (!produto) {
+            alert('Produto não encontrado');
+            return;
+        }
+        
+        const imagem = getProductImage(produto);
+        
+        const CART_KEY = 'ciclopet_cart';
+        let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        
+        const existingIndex = cart.findIndex(item => item.id == productId);
+        
+        if (existingIndex > -1) {
+            cart[existingIndex].quantity += 1;
+        } else {
+            cart.push({
+                id: produto.id,
+                name: produto.nome,
+                price: parseFloat(produto.preco),
+                originalPrice: parseFloat(produto.preco_antigo) || null,
+                image: imagem,
+                quantity: 1
+            });
+        }
+        
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        
+        // Update cart badge
+        const badges = document.querySelectorAll('.cart-badge');
+        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        badges.forEach(badge => {
+            badge.textContent = totalCount;
+            badge.style.display = totalCount > 0 ? 'flex' : 'none';
+        });
+        
+        // Visual feedback
+        if (event && event.currentTarget) {
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '✓ Adicionado!';
+            btn.style.background = '#2e7d32';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.background = '';
+            }, 1500);
+        }
+        
+        console.log('🛒 Produto adicionado:', produto.nome);
+    }
+    
+    window.adicionarAoCarrinhoCategoria = adicionarAoCarrinhoCategoria;
+    
+    // ============================================
+    // Dynamic Categories Loader
+    // ============================================
+    
+    /**
+     * Get icon for category based on name or stored icon
+     * Returns object with type ('image' or 'emoji') and value
+     */
+    function getCategoryIcon(categoria) {
+        if (categoria.icone && categoria.icone.trim() !== '') {
+            const icone = categoria.icone.trim();
+            // Check if it's an image URL
+            if (icone.startsWith('http://') || icone.startsWith('https://')) {
+                return { type: 'image', value: icone };
+            }
+            return { type: 'emoji', value: icone };
+        }
+        
+        const nome = (categoria.nome || '').toLowerCase();
+        
+        if (nome.includes('cachorro') || nome.includes('cão') || nome.includes('cao') || nome.includes('dog')) return { type: 'emoji', value: '🐕' };
+        if (nome.includes('gato') || nome.includes('cat') || nome.includes('felino')) return { type: 'emoji', value: '🐈' };
+        if (nome.includes('ave') || nome.includes('pássaro') || nome.includes('passaro') || nome.includes('bird')) return { type: 'emoji', value: '🐦' };
+        if (nome.includes('peixe') || nome.includes('fish') || nome.includes('aquário') || nome.includes('aquario')) return { type: 'emoji', value: '🐠' };
+        if (nome.includes('roedor') || nome.includes('hamster') || nome.includes('coelho')) return { type: 'emoji', value: '🐹' };
+        if (nome.includes('réptil') || nome.includes('reptil') || nome.includes('tartaruga')) return { type: 'emoji', value: '🐢' };
+        if (nome.includes('ração') || nome.includes('racao') || nome.includes('aliment')) return { type: 'emoji', value: '🍖' };
+        if (nome.includes('brinquedo') || nome.includes('toy')) return { type: 'emoji', value: '🎾' };
+        if (nome.includes('higiene') || nome.includes('banho') || nome.includes('shampoo')) return { type: 'emoji', value: '🧴' };
+        if (nome.includes('acessório') || nome.includes('acessorio') || nome.includes('coleira')) return { type: 'emoji', value: '🎀' };
+        if (nome.includes('cama') || nome.includes('casinha') || nome.includes('casa')) return { type: 'emoji', value: '🏠' };
+        if (nome.includes('saúde') || nome.includes('saude') || nome.includes('medicamento') || nome.includes('remédio')) return { type: 'emoji', value: '💊' };
+        
+        return { type: 'emoji', value: '🐾' };
+    }
+    
+    /**
+     * Render category icon HTML based on type
+     */
+    function renderCategoryIconHTML(iconData) {
+        if (iconData.type === 'image') {
+            return `<img src="${iconData.value}" alt="Ícone" class="category-icon-img" style="width: 24px; height: 24px; object-fit: contain; border-radius: 4px;">`;
+        }
+        return iconData.value;
+    }
+    
+    /**
+     * Load and render categories in navigation
+     */
+    async function renderCategoriasNav() {
+        const categoriesList = document.getElementById('categoriesList');
+        const mobileNavList = document.getElementById('mobileNavList');
+        const currentCatId = new URLSearchParams(window.location.search).get('cat');
+        
+        try {
+            const { data: categorias, error } = await supabaseClient
+                .from('categorias')
+                .select('*')
+                .order('nome', { ascending: true });
+            
+            if (error) {
+                console.error('❌ Erro ao buscar categorias:', error);
+                return;
+            }
+            
+            if (!categorias || categorias.length === 0) {
+                console.log('ℹ️ Nenhuma categoria cadastrada');
+                return;
+            }
+            
+            // Render desktop categories
+            if (categoriesList) {
+                let desktopHTML = '';
+                categorias.forEach(cat => {
+                    const iconData = getCategoryIcon(cat);
+                    const iconHTML = renderCategoryIconHTML(iconData);
+                    // Use slug for filtering (matches produto.categoria field)
+                    const categorySlug = cat.slug || cat.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+                    const isActive = currentCatId === categorySlug || currentCatId === cat.id;
+                    desktopHTML += `
+                        <li><a href="categoria.html?cat=${categorySlug}" class="category-link${isActive ? ' active' : ''}" data-category-id="${cat.id}" data-category-slug="${categorySlug}">
+                            <span class="category-icon">${iconHTML}</span>
+                            <span>${cat.nome}</span>
+                        </a></li>
+                    `;
+                });
+                categoriesList.innerHTML = desktopHTML;
+            }
+            
+            // Render mobile categories
+            if (mobileNavList) {
+                const existingCats = mobileNavList.querySelectorAll('.dynamic-category');
+                existingCats.forEach(el => el.remove());
+                
+                const divider = mobileNavList.querySelector('.mobile-nav-divider');
+                
+                categorias.forEach(cat => {
+                    const iconData = getCategoryIcon(cat);
+                    const iconHTML = renderCategoryIconHTML(iconData);
+                    // Use slug for filtering (matches produto.categoria field)
+                    const categorySlug = cat.slug || cat.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+                    const isActive = currentCatId === categorySlug || currentCatId === cat.id;
+                    const li = document.createElement('li');
+                    li.className = 'dynamic-category';
+                    li.innerHTML = `
+                        <a href="categoria.html?cat=${categorySlug}" class="mobile-nav-link${isActive ? ' active' : ''}" data-category-id="${cat.id}" data-category-slug="${categorySlug}">
+                            <span class="category-icon">${iconHTML}</span>
+                            <span>${cat.nome}</span>
+                        </a>
+                    `;
+                    
+                    if (divider) {
+                        divider.parentNode.insertBefore(li, divider);
+                    } else {
+                        mobileNavList.appendChild(li);
+                    }
+                });
+            }
+            
+            console.log('✅ Categorias nav renderizadas:', categorias.length);
+            
+        } catch (error) {
+            console.error('❌ Erro ao carregar categorias nav:', error);
+        }
+    }
+    
+    // Load categories on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(renderCategoriasNav, 300);
+    });
+    </script>
+</body>
+</html>
